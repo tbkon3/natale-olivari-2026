@@ -6,6 +6,10 @@ automatica. TV da 1366 × 768, telefoni simulati da 390 × 844 e
 360 × 740, regia desktop e mobile.
 
 Controlli sul gioco
+• Lavagna verificata in Chrome con telefono simulato in modalità scura,
+  sfondo CSS forzato al nero e colori di sistema forzati. Verificati tocco,
+  gomma, annullamento, pulizia, ricarica e nuovo turno. Controllati anche
+  il disegno su TV e regia e lo sfondo bianco sulla TV leggera.
 • Sottofondo di Natale sulla TV completa. Prova in Chrome dei tre livelli,
   ripetizione del brano, attenuazione con gli effetti, arresto per la pausa
   e la prenotazione, precedenza al quiz musicale e ripresa del sottofondo.

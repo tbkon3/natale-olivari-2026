@@ -878,6 +878,12 @@ nav button {
   margin: 0.45em 0;
   animation: pulse 1.5s infinite;
 }
+#pad,
+.pens {
+  color-scheme: light;
+  color-scheme: only light;
+  forced-color-adjust: none;
+}
 #pad {
   background: #fff;
   display: block;

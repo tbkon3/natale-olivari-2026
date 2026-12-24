@@ -22,7 +22,7 @@ function pad(lines) {
     body += `M${x} ${y}L${a + 0.01} ${b}`
   }
   if (key) body += '"/>'
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" stroke-linecap="round" fill="none">${body}</svg>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" stroke-linecap="round" fill="none"><rect width="1000" height="700" fill="#fff"/>${body}</svg>`
 }
 const icon = (x) => `<img class="tile" src="/i/${x.codePointAt(0).toString(16)}.svg" alt="${esc(x)}">`
 function frame(s, modes, lines, cheers, last) {

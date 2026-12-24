@@ -273,7 +273,10 @@ socket.on('state', (state) => {
   C = S.card
   me = player(S.me)
   at = performance.now()
-  if (last?.i !== S.i) lines = []
+  if (last?.i !== S.i) {
+    lines = []
+    if (C?.k === 'draw') pen = 0
+  }
   if (last && S.phase === 'lobby' && last.phase !== 'lobby') {
     edit = false
     tab = 'show'
@@ -451,7 +454,7 @@ function timer() {
 function options() {
   return `<div class="answers">${C.options.map((o, i) => button('answer', `<b>${'ABCD'[i]}</b><span>${esc(o)}</span>`, 'choice c' + i + (S.answer === i ? ' marked' : S.answer != null ? ' faded' : ''), i)).join('')}</div>`
 }
-const pad = () => `<canvas id="pad" width="1000" height="700"></canvas>`
+const pad = () => `<canvas id="pad" width="1000" height="700" aria-label="Lavagna bianca"></canvas>`
 function clue() {
   if (C.k === 'film') return `<div class="film">${C.pic}</div>`
   if (C.k === 'wheel') return `<div class="phrase">${esc(C.phrase)}</div>`
@@ -994,6 +997,7 @@ function render(changed = false) {
       { duration: 350 },
     )
   if ($('#pad')) {
+    $('#pad').addEventListener('contextrestored', paint)
     paint()
     if (phone && me?.id === S.actor && S.phase === 'live') drawing()
   }
@@ -1076,7 +1080,8 @@ setInterval(() => {
       }
     }
 }, 50)
-const inks = ['#23133d', '#ed285d', '#0078e9', '#04af7b', '#f79400', '#8c44e2', '#84432c', '#ffffff']
+const paper = '#ffffff'
+const inks = ['#23133d', '#ed285d', '#0078e9', '#04af7b', '#f79400', '#8c44e2', '#84432c', paper]
 function stroke(l) {
   let ctx = $('#pad')?.getContext('2d')
   if (!ctx) return
@@ -1091,7 +1096,11 @@ function stroke(l) {
 function paint() {
   const cv = $('#pad')
   if (!cv) return
-  cv.getContext('2d').clearRect(0, 0, 1000, 700)
+  // Lo sfondo deve essere nei pixel del disegno anche se il browser scurisce il CSS.
+  const ctx = cv.getContext('2d', { alpha: false })
+  if (!ctx) return
+  ctx.fillStyle = paper
+  ctx.fillRect(0, 0, cv.width, cv.height)
   lines.forEach(stroke)
 }
 function drawing() {
