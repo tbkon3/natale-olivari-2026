@@ -14,7 +14,7 @@ Se il browser della TV resta fermo all’avvio, prova il percorso `/tv-base`. Qu
 
 ## Foto e giochi
 
-In **La scaletta → Immagini da indovinare** scegli **Foto + immagini** oppure **Solo foto**. Per giocare esclusivamente con i ritratti, scegli la scaletta **Solo ritratti**. Il gioco include 19 ritratti di 12 persone e 36 illustrazioni. Per i turni a voce, il primo che si prenota risponde e la regia convalida.
+In **La scaletta → Immagini da indovinare** scegli **Foto + immagini** oppure **Solo foto**. Per giocare esclusivamente con i ritratti, scegli la scaletta **Solo ritratti**. Il gioco include 20 ritratti di 12 persone e di Giuni e 36 illustrazioni. Per i turni a voce, il primo che si prenota risponde e la regia convalida.
 
 La [guida completa](LEGGIMI.txt) spiega anche disegni, difficoltà, penalità e turni musicali.
 

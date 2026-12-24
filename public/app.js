@@ -260,6 +260,10 @@ socket.on('state', (state) => {
   $('#offline').hidden = true
   last = S
   S = state
+  if (admin && S.admin && !config.galleryReady) {
+    config.galleryReady = true
+    choosePreset(0)
+  }
   if (!S.skin) S.skin = 'natale'
   if (!S.rules) S.rules = Occhio.defaults()
   if (S.reactAllowed == null) S.reactAllowed = ['lobby', 'result', 'end'].includes(S.phase)
@@ -806,7 +810,7 @@ function choosePreset(index) {
     if (plan.mystery) delete plan.photo
     return
   }
-  if (plan.photo) plan.photo = Math.min(plan.photo, count)
+  if (plan.photo) plan.photo = Math.min(30, count)
   else if (plan.mystery) {
     // Per le scalette brevi, ripartisci i turni esistenti tra le due fonti.
     const n = plan.mystery

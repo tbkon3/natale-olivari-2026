@@ -81,8 +81,8 @@ const themes = Object.keys(quiz)
 const performers = ['draw', 'mime', 'taboo'],
   buzzer = [...performers, 'mystery', 'film', 'photo', 'proverb', 'wheel', 'song']
 const presets = {
-  'Natale Olivari': { quiz: 13, photo: 19, mystery: 3, draw: 4, number: 3, vote: 3, final: 2 },
-  'Solo ritratti': { photo: 19 },
+  'Natale Olivari': { quiz: 13, photo: 20, mystery: 3, draw: 4, number: 3, vote: 3, final: 2 },
+  'Solo ritratti': { photo: 20 },
   'Cena in famiglia': { quiz: 13, draw: 6, mystery: 7, number: 6, vote: 7, final: 3 },
   'Gran varietà': {
     quiz: 5,
