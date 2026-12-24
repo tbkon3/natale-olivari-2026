@@ -1,0 +1,265 @@
+const assert = require('node:assert/strict')
+const {
+  base,
+  build,
+  advance,
+  ready,
+  command,
+  answer,
+  modes,
+  themes,
+  presets,
+  remaining,
+  buzzer,
+} = require('./motore')
+const { quiz } = require('./contenuti')
+const online = new Set(['uno', 'due', 'tre', 'quattro']),
+  clone = structuredClone
+for (const rows of Object.values(quiz)) for (let row of rows) assert.equal(new Set(row.split('|')).size, 5)
+console.log('Schede quiz', Object.values(quiz).flat().length)
+for (let plan of [...Object.values(presets), Object.fromEntries(Object.keys(modes).map((k) => [k, 3]))]) {
+  let g = base()
+  g.players = [...online].map((id) => ({ id, name: id, score: 0 }))
+  g.deck = build(
+    { plan, topics: themes, scale: 1 },
+    [],
+    [
+      { kind: 'photo', a: 'Zio', id: 1 },
+      { kind: 'song', a: 'Ciao', id: 2 },
+    ],
+  )
+  advance(g, online)
+  const doIt = (op, d) => command(g, op, d, online)
+  let i = 0
+  while (g.phase !== 'end') {
+    assert.equal(g.i, i++)
+    if (g.phase === 'intro') doIt('go')
+    const k = g.card.k
+    if (k === 'draw') {
+      assert.equal(g.phase, 'prepare')
+      assert.equal(g.duration, 0)
+      const other = [...online].find((x) => x !== g.actor)
+      assert.throws(() => ready(g, other))
+      assert.throws(() => answer(g, other, true))
+      assert.throws(() => doIt('go'))
+      const oldWord = g.card.a,
+        oldArtist = g.actor
+      doIt('change')
+      assert.notEqual(g.card.a, oldWord)
+      assert.notEqual(g.actor, oldArtist)
+      assert.throws(() => ready(g, oldArtist))
+      ready(g, g.actor)
+      assert.throws(() => ready(g, g.actor))
+    }
+    if (k === 'final') {
+      assert.equal(g.phase, 'bet')
+      answer(g, 'uno', 50)
+      answer(g, 'uno', 500)
+      answer(g, 'due', 200)
+      doIt('go')
+    }
+    if (k === 'memory') {
+      assert.equal(g.phase, 'watch')
+      doIt('go')
+    }
+    assert.equal(g.phase, 'live')
+    doIt('pause')
+    assert.throws(() => answer(g, 'uno', 0))
+    doIt('extra')
+    doIt('pause')
+    if (buzzer.includes(k)) {
+      let [a, b] = [...online].filter((x) => x !== g.actor)
+      if (g.actor) assert.throws(() => answer(g, g.actor, true))
+      answer(g, a, true)
+      assert.throws(() => answer(g, b, true))
+      doIt('no', a)
+      assert.throws(() => answer(g, a, true))
+      answer(g, b, true)
+      doIt('yes', b)
+      assert.equal(g.outcome.rows[0].delta, ['mystery', 'photo'].includes(k) ? 300 : 200)
+    } else {
+      if (k === 'vote') {
+        answer(g, 'uno', 'tre')
+        for (let id of online) answer(g, id, id === 'uno' ? 'due' : 'tre')
+      } else if (k === 'number') {
+        let v = g.card.a
+        answer(g, 'uno', 0)
+        answer(g, 'uno', v - 1)
+        answer(g, 'due', v + 1)
+        answer(g, 'tre', v + 5)
+      } else {
+        const j = g.card.options.indexOf(g.card.a)
+        assert(j >= 0)
+        answer(g, 'uno', (j + 1) % g.card.options.length)
+        g.until = Date.now() + g.duration / 2
+        answer(g, 'uno', j)
+        assert.equal(Math.round(g.answers.uno.ratio * 50), 25)
+        answer(g, 'tre', j)
+        const ratio = g.answers.tre.ratio
+        g.until = Date.now() + 1000
+        answer(g, 'tre', j)
+        assert.equal(g.answers.tre.ratio, ratio)
+        assert.equal(Object.keys(g.answers).length, 2)
+        assert.throws(() => answer(g, 'tre', -1))
+      }
+      g.until = Date.now() - 1
+      assert.throws(() => answer(g, 'uno', 0))
+      doIt('go')
+      assert.throws(() => answer(g, 'uno', 0))
+      if (k === 'number')
+        assert.deepEqual(
+          g.outcome.rows.map((r) => r.delta),
+          [300, 300, 100],
+        )
+      if (k === 'vote') assert.deepEqual(g.outcome.votes[0], ['tre', 3])
+      if (k === 'final')
+        assert.deepEqual(
+          g.outcome.rows.map((r) => r.delta),
+          [500, 50, -200],
+        )
+    }
+    assert.equal(g.phase, 'result')
+    doIt('go')
+  }
+  assert.equal(i, g.deck.length)
+  let score = g.players[0].score
+  doIt('score', { id: 'uno', delta: -35 })
+  assert.equal(g.players[0].score, score - 35)
+  doIt('undo')
+  assert.equal(g.players[0].score, score)
+  for (let p of g.players)
+    assert.equal(
+      p.score,
+      g.log.filter((x) => x.id === p.id).reduce((a, b) => a + b.delta, 0),
+    )
+  console.log('OK', i, 'turni', Object.keys(plan).length, 'manche')
+}
+for (let t of themes) {
+  let deck = build(
+    { plan: { quiz: 7, draw: 2, mime: 1, number: 1, tf: 2, final: 1 }, topics: [t], scale: 1 },
+    [],
+    [],
+  )
+  assert(deck.every((x) => x.topic === t))
+  assert.equal(new Set(deck.slice(0, 7).map((x) => x.q)).size, 7)
+}
+console.log('Tutti i temi OK')
+const difficulty = require('./difficolta')
+const { mix, setDrawingTime } = require('./motore')
+for (const topic of themes) {
+  const g = base()
+  g.deck = build(
+    {
+      plan: { quiz: quiz[topic].length, tf: quiz[topic].length, number: 4, memory: 3, proverb: 3 },
+      topics: [topic],
+      scale: 1,
+    },
+    [],
+    [],
+  )
+  const orig = clone(g.deck)
+  for (const level of [0, 15, 30, 45, 0]) {
+    difficulty.applyLevel(g, level, false)
+    for (const [i, c] of g.deck.entries()) {
+      assert.equal(c.level, level)
+      if (c.options) {
+        assert.equal(new Set(c.options).size, c.options.length, JSON.stringify(c))
+        assert(c.options.includes(c.a))
+        assert(!c.options.includes(undefined))
+      }
+      if (c.k === 'number') assert(Number.isInteger(c.a))
+      if (!level) {
+        assert.equal(c.q, orig[i].q)
+        assert.equal(c.a, orig[i].a)
+        assert.deepEqual(c.options, orig[i].options)
+      }
+    }
+  }
+}
+for (let run = 0; run < 30; run++) {
+  const g = base()
+  g.deck = build({ plan: presets['Cena in famiglia'], topics: themes, scale: 1 }, [], [])
+  difficulty.applyLevel(g, 15, true)
+  const original = g.deck.map((c) => c.k + ':' + c.j)
+  advance(g, online)
+  command(g, 'go', null, online)
+  const card = clone(g.card)
+  for (let enabled of [true, false, true, false]) {
+    mix(g, enabled)
+    assert.deepEqual(g.card, card)
+    assert(g.deck.slice(-3).every((c) => c.k === 'final'))
+    if (enabled) for (let i = 1; i < g.deck.length - 3; i++) assert.notEqual(g.deck[i].k, g.deck[i - 1].k)
+    assert.deepEqual(g.deck.map((c) => c.k + ':' + c.j).sort(), [...original].sort())
+    const series = g.deck.filter((c) => c.level != null).map((c) => c.level)
+    assert.equal(series[0], 15)
+    assert.equal(series.at(-1), 45)
+    assert.deepEqual(
+      series,
+      [...series].sort((a, b) => a - b),
+    )
+    if (!enabled)
+      assert.deepEqual(
+        g.deck.map((c) => c.k + ':' + c.j),
+        original,
+      )
+  }
+  difficulty.applyLevel(g, 45, false)
+  assert.deepEqual(g.card, card)
+  assert.equal(g.deck[1].level, 45)
+  assert.throws(() => difficulty.applyLevel(g, 55, false))
+  assert.throws(() => setDrawingTime(g, -1))
+  setDrawingTime(g, 78)
+  assert(g.deck.filter((c) => c.k === 'draw').every((c) => c.seconds === 78))
+}
+console.log('Difficoltà, progressione, tempo di disegno e ordine dei giochi OK')
+{
+  const media = Array.from({ length: 19 }, (_, i) => ({
+    kind: 'photo',
+    id: 'foto' + i,
+    a: 'Persona ' + (i % 12),
+  }))
+  const make = (plan) => build({ plan, topics: themes, scale: 1 }, [], media)
+  const photos = make(presets['Solo ritratti'])
+  assert.equal(photos.length, 19)
+  assert(photos.every((c) => c.k === 'photo' && !c.pic))
+  const seen = new Set()
+  for (let run = 0; run < 100; run++) {
+    const g = base()
+    g.deck = make(presets['Natale Olivari'])
+    mix(g, true)
+    const images = g.deck.filter((c) => c.gallery)
+    const people = images.filter((c) => c.k === 'photo')
+    const objects = images.filter((c) => c.k === 'mystery')
+    assert.equal(images.length, 22)
+    assert(images.every((c, i) => c.total === 22 && c.j === i + 1 && c.round === images[0].round))
+    assert.equal(new Set(people.map((c) => c.file)).size, 19)
+    assert.equal(new Set(people.slice(0, 12).map((c) => c.a)).size, 12)
+    assert.equal(new Set(objects.map((c) => c.pic)).size, 3)
+    assert(objects[0].j <= 8 && objects[2].j >= 15)
+    assert(g.deck.slice(-2).every((c) => c.k === 'final'))
+    seen.add(images.map((c) => c.file || c.pic).join(','))
+    mix(g, false)
+    assert.deepEqual(
+      g.deck.filter((c) => c.gallery),
+      images,
+    )
+    g.i = g.deck.indexOf(images[0])
+    g.card = images[0]
+    mix(g, true)
+    advance(g, online, true)
+    assert(g.deck.slice(g.i).every((c) => !c.gallery))
+  }
+  assert(seen.size > 1)
+  for (const [photo, mystery] of [
+    [1, 1],
+    [1, 30],
+    [19, 1],
+    [19, 19],
+    [19, 30],
+  ]) {
+    const cards = make({ photo, mystery })
+    assert.equal(cards.filter((c) => c.file).length, photo)
+    assert.equal(cards.filter((c) => c.pic).length, mystery)
+  }
+  console.log('Foto di famiglia e illustrazioni · 100 partite miste e modalità solo foto OK')
+}

@@ -1,0 +1,14 @@
+/dati/
+*.sqlite
+!contenuti/ritratti.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.log
+*.zip
+*.dat
+.env
+.env.*
+node_modules/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,100 @@
+﻿OLIVARI SHOW! • REVISIONE E COLLAUDO
+
+Ambiente
+Windows, Node.js 22.20, database SQLite di prova, Chrome in modalità
+automatica. TV da 1366 × 768, telefoni simulati da 390 × 844 e
+360 × 740, regia desktop e mobile.
+
+Controlli sul gioco
+• Sottofondo di Natale sulla TV completa. Prova in Chrome dei tre livelli,
+  ripetizione del brano, attenuazione con gli effetti, arresto per la pausa
+  e la prenotazione, precedenza al quiz musicale e ripresa del sottofondo.
+  Nessuna riproduzione automatica sui telefoni dei giocatori o in regia.
+• Edizione di famiglia con 19 foto e 36 illustrazioni locali.
+  Il motore ha simulato 100 partite di Natale con controllo dei
+  doppioni, dei primi 12 nomi distinti e della distribuzione degli oggetti.
+  In Chrome, prova della selezione in regia e di una partita con 22
+  turni di riconoscimento su TV, TV leggera e telefono simulati.
+• 92 domande di base con quattro opzioni distinte.
+• Tutti i 13 temi selezionati anche singolarmente.
+• 205 turni simulati dal motore, su sei scalette. Inclusi tre
+  turni per ciascuna delle 17 modalità, con test di parità, votazioni,
+  prenotazione, cambio di risposta, salti di fase, puntate e storno.
+• Una partita breve da ingresso a podio in Chrome con regia, TV
+  e due giocatori. Decodifica del QR dallo schermo, cambio avatar,
+  ingresso, ricaricamento, disegno trasmesso, risposte confermate e
+  rifiutate, risultati, puntate, podio e rivincita.
+• Passaggio nelle altre modalità in Chrome. Inserimento di una domanda
+  personalizzata, foto ridotta e visualizzata, MP3 caricato e messo in
+  pausa alla prenotazione. Per la prova MP3 è stato usato un muggito.
+• Prova del server con 16 sessioni concorrente. Controllo dei comandi
+  riservati alla regia, 16 risposte allo stesso quiz e un solo vincitore
+  su 15 prenotazioni simultanee. Controllo delle informazioni riservate
+  sulla parola dell'artista e del punteggio coperto nel finale.
+• Riavvio del processo in pausa, riconnessione dell'artista, recupero
+  della partita SQLite. Partita automatica con timer fino al podio.
+
+Correzioni eseguite durante la revisione
+Il conteggio in sala ora aggiorna anche il pulsante di avvio. Il
+pulsante di prenotazione si illumina rimanendo fermo. Il browser può
+leggere le immagini locali per ridurle prima di inviarle al PC.
+Quando si salta il turno nelle manche memoria e finale, la nuova
+carta riparte dalla fase corretta. Cambiare artista dopo aver mostrato
+la parola segreta comporta il sorteggio di un'altra parola.
+
+Verifiche della versione aggiornata
+• Modifica di risposte, voti, numeri e puntate. Verifiche del bonus
+  sull'ultima modifica e del blocco a tempo scaduto.
+• Mille reazioni inviate, conteggio sulla TV, pressione prolungata e
+  arresto della raffica al rilascio del pulsante.
+• Argomento lungo su telefono da 360 pixel e su TV. Regia mobile.
+• Attesa dell'artista, parola riservata, avvio volontario, tratto
+  trasmesso, gestione del tempo e assegnazione dei 200 e 100 punti.
+• Due proroghe successive in pausa, modifica della durata in diretta,
+  livelli e progressione, riordino senza perdere o duplicare turni.
+
+Olivari Show e TV leggera
+• Passaggio tra Natale, Capodanno, Compleanno e Studio TV. Cambio
+  delle regole in regia mobile e 1.000 cuori dopo un errore in gara.
+• Controlli del prezzo alla prenotazione, del doppio tocco, della
+  contemporaneità, dei secondi di attesa, del limite di rilanci e
+  dell'assenza di penalità nelle manche escluse.
+• Browser simulati con memoria bloccata, programma principale bloccato
+  e JavaScript disattivato. Verificati passaggio alla TV leggera,
+  aggiornamento di una domanda e visualizzazione del QR.
+• Prove della TV leggera a 1280 × 720 con parola segreta, tratti del
+  disegno, prenotazione, oggetto sfocato, tifo, verdetto e podio.
+  Prova con quattro concorrenti e domanda personalizzata lunga.
+
+Taratura degli oggetti sfocati
+Eseguire "node test-occhio.cjs" dalla cartella del gioco.
+Sono state confrontate 140 combinazioni di penalità, costo iniziale
+e aumento, in tutte le fasce di premio. Il criterio scelto limita la
+perdita dopo tre errori al valore di un premio a fascia costante.
+Fra le combinazioni ammissibili è stata scelta quella che avvicina
+le probabilità di pareggio al 15%, 25% e 33% per i tre tentativi.
+Con errore 20%, rilancio 10% e incremento di 10 punti percentuali,
+le soglie effettive sono circa 17%, 25% e 33%. Per tre errori di fila
+la perdita è il 90% del premio a fascia costante.
+
+Simulazione con seme fisso di 10.000 turni per ciascuna probabilità
+di indovinare. Un giocatore senza rivali parte in un momento casuale,
+riprova dopo due secondi e smette al successo, al limite o allo scadere.
+Probabilità ipotizzata    Punti medi per turno
+10%                      −65,3
+25%                       +8,6
+50%                      +94,4
+75%                     +144,0
+La simulazione confronta gli incentivi economici del gioco. Non stima
+quanto siano abili i partecipanti né quanto si divertiranno.
+
+Limiti della verifica
+Il test non usa televisore, telefoni fisici, router o firewall di casa.
+Il controllo del motore riguarda il funzionamento e la struttura delle
+carte. Non è una validazione indipendente di ogni risposta di cultura
+generale. I tempi dipendono da risposte e pause. Il gioco è pensato
+per una rete domestica fidata, senza esposizione su Internet.
+
+Verifica ripetibile del motore
+Da questa cartella si può eseguire "node test-motore.cjs".
+Non servono pacchetti aggiuntivi. La verifica non modifica le partite.

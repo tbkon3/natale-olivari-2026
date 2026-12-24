@@ -1,0 +1,237 @@
+﻿OLIVARI SHOW!    |    Il quizzone di famiglia
+========================================
+
+EDIZIONE DI FAMIGLIA
+
+"Natale Olivari" alterna giochi, foto e illustrazioni per circa mezz'ora.
+Prima del via apri "La scaletta" e cerca "Immagini da indovinare".
+
+• "Foto + immagini" è la scelta iniziale. La scaletta di Natale usa le 19
+  foto di famiglia e 3 illustrazioni estratte fra le 36 disponibili.
+• "Solo foto" toglie le illustrazioni e lascia invariati gli altri giochi.
+• Con + e − puoi regolare le quantità. L'ordine cambia a ogni partita,
+  anche quando gli altri giochi sono divisi in manche.
+• Per una partita interamente fotografica scegli la scaletta "Solo ritratti".
+  Per aggiungere gli oggetti senza altri giochi, poi premi "Foto + immagini".
+
+Le 19 foto ritraggono 12 persone. Prima di mostrare la seconda foto di
+qualcuno, il gioco fa passare tutti i nomi almeno una volta.
+Quando riconosci qualcuno, prenotati sul telefono e di' il nome ad alta
+voce. Il conduttore convalida la risposta in regia.
+
+Al primo avvio il gioco copia le foto e le soluzioni da contenuti/ritratti.sqlite
+in dati/muu.sqlite. Le partite restano nella cartella dati del PC.
+Mantieni privati il repository e gli archivi che ne scarichi.
+
+PRIMA CHE ARRIVINO GLI OSPITI
+
+1. Se usi lo ZIP, estrai tutta la cartella del gioco. Sul PC fai doppio
+   clic su AVVIA.bat. Si apre la regia nel browser. Lascia aperta la
+   finestra nera con i numeri e tieni acceso il PC per tutta la partita.
+   Se il browser non parte, apri http://127.0.0.1:3000/admin sul PC.
+
+2. Inserisci il PIN fisso 666666, visibile anche nella finestra nera.
+   In regia, sotto "TV e rete di casa", c'è anche il QR per
+   passare il comando al tuo telefono. Inquadralo e usa lo stesso PIN.
+   Imposta la scaletta sul dispositivo da cui farai partire la partita.
+   Il PIN e le soluzioni devono restare fuori dalla TV!
+
+3. Scegli "Apri TV" sul PC collegato alla TV via HDMI. Puoi anche
+   aprire l'indirizzo TV indicato all'avvio su un browser moderno della
+   rete di casa. Sulla TV premi "Attiva audio" e "Schermo intero".
+   Sentirai un muggito. Se aggiorni la scheda, riattiva l'audio.
+   Con il tema Natale, parte anche un sottofondo strumentale a volume
+   basso. Premi il tasto ♫ per scegliere Bassa, Media o Spenta. La TV
+   ricorda la scelta. Spenta lascia attivi gli effetti e i quiz musicali.
+   La musica si abbassa durante gli effetti, si ferma in pausa, durante
+   le risposte a voce e nella manche musicale. Poi riprende da dove era.
+   Su una TV con browser datato puoi aprire direttamente la voce
+   "TV leggera" della finestra nera. Usa lo stesso indirizzo, con
+   /tv-base al posto di /tv. Conserva http:// e il numero di porta.
+   Se vedi solo "Si accendono i riflettori", dopo 6 secondi il gioco
+   prova a passare alla TV leggera. Puoi anche usare il link a schermo.
+   Le risposte si danno sempre dal telefono. La TV leggera non riproduce
+   suoni né brani. Per i turni con MP3 apri anche /tv sul PC e attiva
+   l'audio. Se JavaScript è spento la pagina si aggiorna ogni 2 secondi.
+   Su browser senza filtri CSS l'immagine si scopre a poco a poco.
+   Disegni e icone richiedono SVG. Le animazioni dipendono dal browser.
+
+4. Collega i telefoni allo stesso Wi-Fi del PC. Se il PC è via cavo
+   va bene lo stesso router. Inquadra il QR grande della TV oppure
+   digita nel browser http:// seguito dall'indirizzo sotto il QR.
+   Un browser per concorrente o per coppia. Niente account esterni.
+   Inserisci un soprannome unico e scegli animale, colore e accessorio.
+
+5. Prova con due telefoni e la scaletta "Prova veloce". Puoi saltare
+   al podio, poi scegliere "Rivincita" per tenere i concorrenti
+   oppure "Nuova sala" per ricominciare con il solo archivio storico.
+   Scegli "Natale Olivari" per la partita completa.
+
+COME CONDURRE
+
+Il tema grafico iniziale è Natale. Con "Tema" in Regia puoi passare a
+Capodanno, Compleanno o Studio TV, anche in diretta. La scelta vale per
+tutti gli schermi ed è indipendente dagli argomenti delle domande.
+Per vedere Mimì al microfono, la tribuna e i coriandoli lascia attive
+le animazioni complete. Il contatore indica quante persone hanno scelto.
+Quando una persona cambia risposta, continua a contare una sola volta.
+
+"Cena in famiglia" dura circa 29 minuti di timer per 42 turni.
+Le prenotazioni mettono il tempo in pausa. Una risposta azzeccata
+prima del gong accorcia il turno. Metti in conto anche le risate.
+"Gran varietà" alterna 15 tipi di gioco. I brani si aggiungono
+a parte, se vuoi. Ogni modalità ha le regole sulla TV.
+
+In scaletta usa + e − per il numero di turni e ↑ per spostare una
+manche. Con 0 la togli. Puoi scegliere uno o più temi. La prima manche
+della scaletta standard copre tutti i 13 temi con una domanda a testa.
+Se insisti a lungo su un solo tema possono tornare le stesse carte.
+Per giocare con calma imposta Relax o Con calma. Puoi anche ridurre
+il movimento. Il comando audio è sulla TV.
+
+Con "Mescola i giochi" alterni i turni e mantieni il finale in fondo.
+Puoi farlo prima di iniziare o in diretta. Il turno già in corso
+continua. Per raggruppare di nuovo i turni usa "Torna alle manche".
+Se rimane un solo gioco, è possibile che si ripeta consecutivamente.
+
+La difficoltà iniziale è +15%. Le quattro impostazioni Base, +15%,
++30% e +45% sono livelli indicativi, senza misure statistiche sulla
+probabilità di indovinare. Salendo, più opzioni diventano plausibili
+e alcuni quesiti cambiano. Nelle stime aumentano i calcoli, in Memoria
+più alternative sono fra le immagini della griglia, nei proverbi si
+mostrano meno parole. La difficoltà riguarda quiz, finale, nostalgia,
+vero o falso, numeri, memoria e proverbi. Le domande scritte da te e le
+altre attività restano invariate.
+
+Premi "Attiva crescita" per salire a tappe fino a +45% sulle domande
+rimaste. Ripremi il pulsante per mantenere il livello raggiunto. Puoi
+cambiare il livello in regia in qualunque momento prima dell'ultima
+domanda regolabile. Le domande già aperte e i punti non cambiano.
+
+In automatico ci sono 12 secondi per leggere le regole e 10 per
+vedere ogni risultato. In manuale premi Via e Avanti in regia.
+Le risposte restano a tempo. La regia può anche svelare in anticipo.
+Se mostri la classifica durante un turno, chiudila e premi Riprendi.
+"Posponi di 30 s" aggiunge 30 secondi alla fase a tempo in corso.
+Puoi premerlo più volte e anche in pausa. Non modifica i turni futuri.
+
+Puoi cambiare risposta o voto toccando un'altra opzione fino allo stop.
+Per cambiare un numero, riscrivilo e premi "Aggiorna risposta".
+Vale l'ultima scelta ricevuta prima che il timer o la regia chiudano il
+turno. Il bonus velocità dipende dall'ultima modifica effettiva.
+Anche le puntate si possono cambiare finché la regia o il timer non
+le chiudono. Le prenotazioni per rispondere a voce restano invariate.
+
+In sala, a ogni risultato e sul podio puoi inviare cuori ed emoji
+senza attese. Tieni premuto per mandarli a raffica e rilascia per
+fermarti. Il contatore sulla TV riparte a ogni cambio di fase.
+
+OCCHIO DI FALCO
+
+L'oggetto diventa sempre più nitido. Per ogni quarto del tempo il premio
+passa da 300 a 200, poi a 100 e infine a 50 punti. Chi preme "LO SO!"
+ferma il tempo e dice la risposta ad alta voce. La regia decide con
+"Giusto!" o "Sbagliato". La prima prenotazione è gratuita.
+
+Ogni errore costa il 20% del premio. Dopo 2 secondi di gioco puoi
+riprovare. Il primo rilancio costa il 10%, il secondo il 20%. Il costo
+si paga quando ottieni la parola, anche se poi indovini. Se qualcun altro
+arriva prima o il prezzo cambia mentre tocchi, non ti viene addebitato
+nulla. Puoi rinunciare e inviare emoji a raffica, anche a tentativi finiti.
+
+Esempio con premio di 200 punti nella stessa fascia. Sbagli e perdi 40,
+riprovi spendendo 20, indovini e guadagni 200. Saldo del turno +140.
+Si può andare sotto zero. In Regia apri "Errori e rilanci" per cambiare
+premi, percentuali, incremento, attesa, limite di rilanci e tifo.
+I nuovi prezzi valgono dalle prossime prenotazioni. Con zero rilanci
+si può tentare una volta sola. Per applicare queste regole anche alla
+manche "Chi è di famiglia?" attiva la casella foto prima del turno.
+
+Per far riconoscere una tua foto, in Contenuti scegli il file, scrivi
+la soluzione e premi "Carica sul PC". Poi imposta il numero di foto in
+"Immagini da indovinare" prima di avviare lo show.
+
+IL DISEGNO IN DIRETTA
+
+1. In "Tempo di disegno" scegli 30, 60, 90 o 120 secondi oppure
+   inserisci da 10 a 600 secondi e premi Applica. Se modifichi la
+   durata mentre si disegna, vale anche per i disegni successivi.
+   I secondi già trascorsi contano. Per una proroga singola usa +10 s
+   o "Posponi di 30 s".
+2. L'artista sorteggiato vede la parola sul telefono e ha tempo per
+   pensarci. Solo lui può premere "Sono pronto, disegno!". Da quel
+   momento il timer parte e ogni tratto appare in diretta sulla TV.
+   Non occorre inviare il disegno. Puoi cambiare artista dalla regia.
+   Se ha già visto la parola, al nuovo artista ne verrà data un'altra.
+3. Chi indovina tocca LO SO! e, quando appare il suo nome, risponde
+   A VOCE. Il tempo si ferma. Non serve scrivere sul telefono.
+4. Nella scheda Regia premi Giusto! per dare automaticamente 200 punti
+   a chi ha indovinato e 100 a chi ha disegnato. Premi Sbagliato per
+   far provare gli altri. Chi ha sbagliato non può riprenotarsi in quel
+   turno. Se tutti sbagliano, la TV mostra la soluzione.
+
+Per disegno, mimo e parole vietate servono almeno due concorrenti.
+Anche per mimo e parole vietate le risposte sono a voce.
+
+Nella scheda Punti scegli l'importo e premi + o − vicino al nome.
+Lo storno annulla il singolo movimento più recente, anche automatico.
+Le schede risultato raccontano l'esito originale del turno. Controlla
+il totale aggiornato in Punti. Rimuovi i concorrenti in sala d'attesa
+o durante un risultato. Rimuovere un concorrente gli fa perdere i punti.
+
+Nel finale la classifica è coperta. Si rischiano punti del gioco,
+anche andando sotto zero. Chi punta e poi non risponde perde la
+puntata. Chi risponde senza puntare gioca per 50. Chi non partecipa
+a nessuna delle due fasi non guadagna e non perde nulla.
+Il podio ammette ex aequo. Le targhe speciali contano le risposte
+giuste, le prenotazioni vincenti, i turni da artista riusciti e i
+piazzamenti nelle stime o nei voti. L'albo mostra le ultime 20 partite.
+
+CONTENUTI E DATI
+
+In Contenuti scrivi le tue domande a quattro risposte. Le domande
+aggiunte hanno la precedenza quando esce il loro tema. Per una
+manche personale seleziona un solo tema e aggiungi abbastanza domande.
+Puoi modificare anche le carte di serie nel file contenuti.js, a
+server spento. Fai prima una copia e conserva la sintassi del file.
+
+Per "Chi è di famiglia?" puoi aggiungere altre foto e nomi. Per "La so, la so!"
+carica i tuoi MP3 fino a 8 MB con il titolo. Usa materiale che puoi
+condividere con i presenti. Aumenta il numero dei turni desiderati
+nella relativa manche. Inizia sempre il brano dall'inizio. Nessun
+  brano da indovinare è incluso. Le foto vengono ridotte e convertite in JPEG.
+Per eliminare file e domande di casa, torna nella sala d'attesa o al
+podio e apri Contenuti. I cambiamenti valgono per la partita seguente.
+
+Non serve Internet. Usa una rete domestica fidata. Il gioco usa HTTP
+locale. Chi è sulla rete può vedere la TV e partecipare. Non inoltrare
+la porta su Internet. Se Windows chiede di consentire l'accesso a Node,
+usa solo la rete privata di casa. A fine serata premi Ctrl+C nella
+finestra nera. Nessun servizio resta installato dal gioco.
+
+SQLite conserva partite, punteggi, contenuti e partita corrente
+nella cartella dati. Per il backup, chiudi il server e copia tutta
+la cartella dati, compresi eventuali file ausiliari. Per ripristinarla
+a server spento, conserva prima una copia dei dati attuali e poi
+rimetti la cartella salvata al suo posto. Non condividere la cartella
+dati con altri. Il profilo del giocatore è ricordato nel suo browser.
+Il riavvio del server può riportare il gioco in pausa. Usa lo stesso PIN
+e premi Riprendi. L'ultimo tratto del disegno può non essere salvato.
+
+SE QUALCOSA SI INCEPPA
+
+• Telefono offline? Usa lo stesso browser e lo stesso indirizzo,
+  senza navigazione privata. I punti si riconnettono automaticamente.
+• QR irraggiungibile? Controlla che il Wi-Fi non sia la rete ospiti,
+  che il PC non sia in sospensione e che i dispositivi possano
+  comunicare. Con più schede di rete scegli l'IP giusto dalla regia
+  sul PC prima di far entrare i concorrenti. Evita l'IP 127.0.0.1
+  sui telefoni. Se il Wi-Fi isola i dispositivi, usa la rete principale.
+• Se la porta 3000 è occupata, controlla se hai già avviato il gioco.
+  Per cambiare porta modifica MUU_PORT in AVVIA.bat a server fermo.
+• Se /tv-base non si apre, riavvia AVVIA.bat nella cartella aggiornata
+  dopo avere chiuso la vecchia finestra con Ctrl+C. Ricarica le pagine.
+  Se la TV è ancora incompatibile, usa Chrome o Edge sul PC con HDMI.
+• Su Windows serve Node.js 22.20 o più recente con node:sqlite.
+  Sul PC di preparazione era già installato. Le librerie e i font
+  del gioco sono inclusi. Nessun npm install richiesto.

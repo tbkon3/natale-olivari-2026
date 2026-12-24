@@ -1,0 +1,476 @@
+/* Olivari Show */
+.tv .mystery.familyPhoto {
+  width: 47vh;
+  height: 47vh;
+}
+.tv .mystery.familyPhoto img {
+  height: 47vh;
+}
+.tv .result .mystery.familyPhoto {
+  width: 34vh;
+  height: 34vh;
+}
+.tv .result .mystery.familyPhoto img {
+  height: 34vh;
+}
+.phone .mystery.familyPhoto {
+  width: min(90%, 31vh);
+  height: min(75vw, 31vh);
+}
+.phone .mystery.familyPhoto img {
+  height: min(75vw, 31vh);
+}
+#studioSettings:not([open]) {
+  display: none;
+}
+.brand {
+  font-size: 1.55em;
+}
+.phone .brand {
+  font-size: clamp(1.16em, 5.6vw, 1.52em);
+}
+.tv .tvtools .brand {
+  font-size: 1.45em;
+}
+.logo span {
+  font-size: 0.875em;
+  letter-spacing: -0.032em;
+}
+.hostIcon {
+  position: absolute;
+  width: 18em;
+  height: 18em;
+  top: 0.6em;
+  left: 15em;
+  filter: drop-shadow(0 0.55em #220e4d);
+  z-index: -1;
+  animation: bob 3s ease-in-out infinite;
+}
+[data-skin='natale'] #set,
+.scene.natale {
+  background: radial-gradient(ellipse at 38% 36%, #039e71, #03634c 34%, #023a38 72%, #061d27);
+}
+[data-skin='natale'] .spots {
+  background:
+    radial-gradient(ellipse at 15% 0, #f9c95b55, transparent 42%),
+    radial-gradient(ellipse at 95% 0, #76f3b654, transparent 47%);
+}
+[data-skin='natale'] .spots:before,
+[data-skin='natale'] .spots:after {
+  background: linear-gradient(#fff9c341, transparent 80%);
+}
+[data-skin='natale'] .rays {
+  opacity: 0.55;
+}
+[data-skin='natale'] .burst {
+  background: linear-gradient(125deg, #ffd453 5%, #f43f40 50%, #b40836 85%);
+}
+[data-skin='natale'] .logo {
+  filter: drop-shadow(0.015em 0.05em #42112b) drop-shadow(0 0.035em 0 #fff7ec);
+  -webkit-text-stroke-color: #471029;
+}
+[data-skin='natale'] .logo span {
+  text-shadow: 0 0.044em #ffbf9a;
+}
+[data-skin='natale'] .logo strong {
+  color: #ffe867;
+}
+[data-skin='natale'] .ticket {
+  box-shadow:
+    0 0.36em #efb847,
+    0 0.72em #5a1624,
+    0 1.5em 2em #12071038;
+}
+[data-skin='natale'] .kicker,
+[data-skin='natale'] .ticket h1 {
+  color: #8f1335;
+}
+[data-skin='natale'] .ticket .qr {
+  box-shadow: 0 0 0 0.15em #f3ddae;
+}
+[data-skin='natale'] .banner,
+[data-skin='natale'] .live {
+  background: #ce173b;
+}
+[data-skin='natale'] .banner {
+  border-color: #5a182c;
+  box-shadow:
+    0 0.22em #940622,
+    0 0.4em #441326;
+}
+[data-skin='natale'] .pill,
+[data-skin='natale'] .top > span:last-child,
+[data-skin='natale'] .glass,
+[data-skin='natale'] .chip,
+[data-skin='natale'] .badges > div,
+[data-skin='natale'] .ranklist > div {
+  background: #052a2cbb;
+}
+[data-skin='natale'] .vote .marked {
+  background: var(--mint);
+}
+[data-skin='natale'] .empty span:last-child,
+[data-skin='natale'] .intro small {
+  color: #fff3cb;
+}
+[data-skin='natale'] .selected {
+  background: #ac1732;
+  border-color: #dc4058;
+  box-shadow: 0 4px #770e27;
+}
+[data-skin='natale'] .sticky,
+[data-skin='natale'] .reactionBar {
+  background: #073331ef;
+}
+[data-skin='natale'] .card {
+  box-shadow:
+    0 7px #e6bf78,
+    0 13px 22px #17043948;
+}
+[data-skin='natale'] .reactionBar .glass {
+  background: #277065;
+}
+[data-skin='natale'] .topicBanner span {
+  background: #7d1429;
+}
+[data-skin='mezzanotte'] #set,
+.scene.mezzanotte {
+  background: radial-gradient(ellipse at top, #273b8c, #101546 62%, #020a23);
+}
+[data-skin='mezzanotte'] .burst {
+  background: linear-gradient(150deg, #fff1ad, #e3890a, #ffed9c);
+}
+[data-skin='mezzanotte'] .banner {
+  background: #4051a8;
+}
+[data-skin='mezzanotte'] .lights {
+  opacity: 0.9;
+}
+[data-skin='compleanno'] #set,
+.scene.compleanno {
+  background: radial-gradient(ellipse at 40% 32%, #ff7c89, #ba1666 46%, #611068 80%, #3e1758);
+}
+[data-skin='compleanno'] .burst {
+  background: linear-gradient(#83ffe5, #3491f8);
+}
+[data-skin='compleanno'] .banner {
+  background: #1258ba;
+}
+.scene.studio {
+  background: linear-gradient(130deg, #873dfe, #42139d);
+}
+#festoni {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#festoni i {
+  position: absolute;
+  top: -6vh;
+  left: var(--x);
+  font: var(--sz) Georgia;
+  color: #fff4ce;
+  animation: snowfall var(--d) linear var(--lag) infinite;
+  opacity: 0.38;
+}
+.tv.lobby #festoni i {
+  opacity: 0.85;
+}
+.tv:not(.lobby) #festoni i,
+.phone #festoni i {
+  opacity: 0.2;
+}
+[data-skin='mezzanotte'] #festoni i {
+  color: gold;
+}
+#festoni b,
+.string {
+  display: none;
+}
+.tv.lobby .string {
+  position: absolute;
+  display: flex;
+  justify-content: space-around;
+  top: -1px;
+  width: 50%;
+  left: 25%;
+}
+.string span {
+  height: var(--h);
+  width: 2px;
+  background: #10292e;
+  position: relative;
+}
+.string span:after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: -4px;
+  width: 10px;
+  height: 15px;
+  border-radius: 46% 46% 60% 60%;
+  background: #fff8c4;
+  box-shadow:
+    0 0 8px #fbc83e,
+    0 0 20px #ffc544;
+  animation: blink 2.4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.32s);
+}
+.string span:nth-child(3n):after {
+  background: #ff6767;
+  box-shadow: 0 0 12px #ff6959;
+}
+.string span:nth-child(3n + 1):after {
+  background: #7bffd1;
+  box-shadow: 0 0 12px #3debc7;
+}
+.tv.lobby #festoni b {
+  display: block;
+  position: absolute;
+  top: var(--top);
+  width: 2.5vw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 26%, #fff5b9, #f6ba32 34%, #c67100 70%, #ffe783);
+  box-shadow: 0 4px 12px #03202288;
+}
+.tv.lobby #festoni b:nth-of-type(even) {
+  width: 3.3vw;
+  background: radial-gradient(circle at 34% 26%, #ffa6b9, #ed3453 34%, #aa0f26 70%, #ff6572);
+}
+#festoni b:before {
+  content: '';
+  position: absolute;
+  left: 48%;
+  bottom: 100%;
+  width: 2px;
+  height: 13vh;
+  background: #fbe2a1;
+}
+#festoni b:after {
+  content: '';
+  position: absolute;
+  left: 37%;
+  bottom: 95%;
+  width: 26%;
+  height: 17%;
+  background: #ffd273;
+  border-radius: 3px;
+}
+@keyframes snowfall {
+  to {
+    transform: translate(1.8vw, 112vh) rotate(220deg);
+  }
+}
+.studioTools,
+.skins,
+.settingsGrid,
+.prizes,
+.fogAmounts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7em;
+}
+.studioTools {
+  margin-bottom: 1em;
+}
+.studioTools button {
+  padding: 0.5em 0.2em;
+}
+.studioTools .icon {
+  margin-right: 0.45em;
+}
+#studioSettings {
+  position: fixed;
+  max-height: 92dvh;
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid white;
+  padding: 1.2em;
+  width: min(94vw, 560px);
+  border-radius: 24px;
+  overscroll-behavior: contain;
+}
+#studioSettings::backdrop {
+  background: #110826bb;
+}
+#studioSettings h2 {
+  margin: 0;
+}
+#studioSettings p {
+  font-size: 0.93em;
+}
+.skins {
+  margin-top: 1.2em;
+}
+.scene {
+  font-size: 1.2em;
+  color: white;
+  box-shadow: 0 4px #281348;
+}
+.scene .icon {
+  display: block;
+  width: 2em;
+  height: 2em;
+  margin: 0 auto 0.45em;
+}
+.settingsGrid label,
+.prizes label {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 0.92em;
+  min-width: 0;
+}
+.prizes {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 0.55em;
+}
+.prizes input,
+.settingsGrid input {
+  padding: 0.46em;
+  font-size: 16px;
+}
+.checkRule {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  margin: 0.55em 0;
+}
+.checkRule input {
+  width: 1.1em;
+  height: 1.1em;
+  flex-shrink: 0;
+  accent-color: #6e29cb;
+}
+.previewRules {
+  border-radius: 14px;
+  padding: 0.7em;
+  margin: 0.7em 0;
+  color: #173c31;
+  background: #caf4e5;
+}
+.ruleError {
+  color: #b12049;
+}
+.fogAmounts {
+  margin: 0.75em auto;
+  max-width: 23em;
+  text-align: center;
+  gap: 0.45em;
+}
+.fogAmounts span {
+  background: #11223bda;
+  border: 1px solid #ffffff66;
+  padding: 0.4em 0.15em;
+  border-radius: 14px;
+  display: flex;
+  gap: 0.4em;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+.fogAmounts b {
+  color: #64f5be;
+  font: 1.25em Show;
+}
+#fogLoss {
+  color: #ffacbd;
+}
+.mistake {
+  color: #ffe173;
+  margin: 0.65em 0 0.1em;
+}
+.fogGame small {
+  margin-top: 0.4em;
+}
+.fogGame .reactionBar {
+  margin-top: 0.6em;
+  position: static;
+}
+.fogGame .buzz {
+  margin: 0.2em auto;
+}
+.retryBtn {
+  font-size: 1.45em;
+}
+.retryBtn:disabled {
+  background: #d7d4ee;
+  box-shadow: 0 5px #756b92;
+  border-color: #e4e6f4;
+  cursor: default;
+}
+.phone .fogGame.again .mystery {
+  height: 21vh;
+}
+.phone .fogGame.again .mystery img {
+  height: 20vh;
+}
+.tv .fogAmounts {
+  margin: 0.5em auto;
+}
+.tv .fogGame .question {
+  font-size: 1.6em;
+}
+.tv:has(.fogGame) #reactionTotal {
+  top: 2.45vh;
+  left: 44%;
+  font-size: 0.72em;
+}
+@media (max-width: 470px) {
+  .fogAmounts span {
+    flex-direction: column;
+    gap: 0.1em;
+  }
+  .phone .top .pill {
+    font-size: 0.74em;
+  }
+  .admin .studioTools button {
+    font-size: 0.94em;
+  }
+  #studioSettings {
+    padding: 1em;
+  }
+}
+@media (max-height: 700px) {
+  .phone .fogGame.again .mystery {
+    height: 17vh;
+  }
+  .phone .fogGame.again .mystery img {
+    height: 16vh;
+  }
+  .phone .fogAmounts span {
+    font-size: 0.92em;
+  }
+}
+.picturePicker {
+  margin: 1.15em 0 0.45em;
+  padding: 0.9em;
+  border: 1px solid #d5bd85;
+  border-radius: 18px;
+  background: #ffe59935;
+}
+.picturePicker h3 {
+  margin: 0 0 0.65em;
+}
+.pictureChoices {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 0.55em;
+}
+.pictureChoices button {
+  padding: 0.7em 0.25em;
+  font-size: 0.95em;
+}
+.picturePicker .modeList {
+  margin: 0.45em 0;
+}
+.picturePicker .row {
+  gap: 0.35em;
+}
+.picturePicker .little {
+  flex-shrink: 0;
+}
+.picturePicker small {
+  line-height: 1.25;
+}
