@@ -1,5 +1,5 @@
 'use strict'
-const { quiz, icons, numbers } = require('./contenuti')
+const { quiz, extraAlternatives, icons, numbers, extraNumbers } = require('./contenuti')
 const levels = [0, 15, 30, 45]
 // In ordine di domanda. A ogni livello un distrattore comico cede il posto
 // a un'alternativa più vicina alla soluzione, partendo dall'ultima opzione.
@@ -123,6 +123,7 @@ const alternatives = {
     'Un distributore di schede|Un centralino digitale|Una radio a gettoni',
   ],
 }
+for (const [topic, rows] of Object.entries(extraAlternatives)) alternatives[topic].push(...rows)
 // Sostituzioni per le carte il cui testo suggerisce già la risposta.
 const harder = {
   'Melegnano:6': 'Quante lettere diverse ci sono in MELEGNANO?|7|6|8|9',
@@ -180,6 +181,7 @@ const estimates = [
     400,
   ],
 ]
+for (const row of extraNumbers) estimates.push(row.slice(3))
 function sourceIndex(c) {
   return (
     quiz[c.topic]?.findIndex((x) => {

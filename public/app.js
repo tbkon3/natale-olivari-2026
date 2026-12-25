@@ -825,7 +825,7 @@ function choosePreset(index) {
         .flatMap((pair) => (pair[0] === 'mystery' ? [['photo', plan.photo], pair] : [pair])),
     )
   }
-  selectPictures(config.pictures)
+  if (plan.photo || plan.mystery) selectPictures(config.pictures)
 }
 function pictureControls() {
   const { plan, pictures } = config
@@ -875,6 +875,7 @@ function settings() {
  </div></div><div>
  ${difficultyControls(true)}${mixControls(true)}${drawingControls(true)}
  <div class="card"><h2>Di cosa parliamo?</h2><p>Temi per quiz, disegni, stime, mimo, parole vietate, vero o falso e finale.</p>
+ <p>20 quiz per tema. Per una <strong>Sfida a tema</strong> su un solo argomento, premi Nessuno e poi scegli il tuo preferito.</p>
  <div class="row wrap">${meta.themes.map((t) => button('theme', (topics.includes(t) ? '✓ ' : '') + esc(t), 'small ' + (topics.includes(t) ? 'selected' : ''), t)).join('')}</div>
  <div class="row">${button('all', 'Tutti', 'little')}${button('none', 'Nessuno', 'little')}</div></div>
  <div class="card"><h2>Il ritmo</h2><div class="row wrap">${[0.75, 1, 1.35, 1.7].map((v, i) => button('speed', ['Sprint', 'Normale', 'Relax', 'Con calma'][i], 'small ' + (scale === v ? 'selected' : ''), v)).join('')}</div>

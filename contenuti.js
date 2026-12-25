@@ -120,6 +120,15 @@ const quiz = {
     'Il gettone telefonico finiva dentro…|Un telefono pubblico|Un fax|Un cercapersone|La lavatrice della nonna',
   ],
 }
+const extraAlternatives = {}
+for (const [topic, rows] of Object.entries(require('./quiz-extra'))) {
+  extraAlternatives[topic] = []
+  for (const row of rows) {
+    const fields = row.split('|')
+    quiz[topic].push(fields.slice(0, 5).join('|'))
+    extraAlternatives[topic].push(fields.slice(5).join('|'))
+  }
+}
 const numbers = [
   'Melegnano|Un giro del castello dura 17 minuti. Quanti minuti per 7 giri senza sosta?|119',
   'Lodi|In che anno fu rifondata Lodi dal Barbarossa?|1158',
@@ -140,6 +149,36 @@ const numbers = [
   'Natale|Quanti regali ricevo se 9 parenti me ne fanno 8 ciascuno?|72',
   'Judo|Quanti centimetri misura il perimetro di un tatami quadrato di lato 8 metri?|3200',
 ]
+// Tema, domanda base, soluzione, variante dal livello 15, soluzione, incremento e decremento.
+const extraNumbers = [
+  ['Melegnano', 'Alla fiera ci sono 8 file da 15 bancarelle. Totale?', 120, 'Alla fiera, 8 file da 15 bancarelle. Se 13 chiudono, quante restano aperte?', 107, 12, 4],
+  ['Melegnano', 'Lo zio fotografa il castello 12 volte al giorno per una settimana. Quante foto?', 84, 'Per 7 giorni lo zio fa 12 foto al castello al giorno e ne cancella 3 al giorno. Quante ne tiene?', 63, 18, 5],
+  ['Lodi', 'La Tortionata è divisa in 16 pezzi. Quanti pezzi con 5 torte uguali?', 80, 'Cinque torte da 16 pezzi. Dieci zii mangiano 3 pezzi a testa. Quanti ne restano?', 50, 16, 8],
+  ['Lodi', 'In piazza a Lodi si apparecchiano 14 tavoli da 8 posti. Quanti posti?', 112, 'In piazza, 14 tavoli da 8 posti e 3 da 6. Quanti posti in tutto?', 130, 9, 5],
+  ['Gesù', 'Nel presepe ci sono 7 pastori con 9 pecore a testa. Quante pecore?', 63, 'Nel presepe, 7 pastori con 9 pecore a testa e altri 4 con 6 a testa. Quante pecore?', 87, 12, 6],
+  ['Gesù', 'Ogni teca contiene 12 statuine degli apostoli. Quante statuine in 8 teche?', 96, 'Otto teche da 12 apostoli, di cui due vuote e sei piene. Quante statuine ci sono?', 72, 12, 7],
+  ['Saldatura', 'Ogni cancello richiede 6 metri di tubo. Quanti metri per 17 cancelli?', 102, 'Da 130 metri di tubo ne usi 6 per ciascuno di 17 cancelli. Quanti metri avanzano?', 28, 12, 7],
+  ['Saldatura', 'Una scatola ha 24 elettrodi. Quanti in 9 scatole?', 216, 'Nove scatole da 24 elettrodi. Ne usi un terzo del totale. Quanti rimangono?', 144, 24, 8],
+  ['GTA', 'A Los Santos, 7 garage contengono 10 auto ciascuno. Quante auto?', 70, 'A Los Santos hai 7 garage da 10 posti con 3 posti liberi ciascuno. Quante auto?', 49, 7, 4],
+  ['GTA', 'In GTA guadagni 250 dollari a missione. Quanto incassi in 9 missioni?', 2250, 'In GTA fai 9 missioni da 250 dollari ciascuna e spendi 680 dollari. Quanto resta?', 1570, 250, 80],
+  ['Bistro', 'Al bistrot 18 clienti ordinano 3 bignè a testa. Quanti bignè?', 54, 'Ci sono 80 bignè. Dopo 18 ordini da 3 bignè ciascuno, quanti ne restano?', 26, 18, 7],
+  ['Bistro', 'Sei amici dividono in parti uguali un conto da 174 euro. Quanti euro a testa?', 29, 'Sei amici dividono in parti uguali 174 euro di conto più 12 di mancia. Quanti euro a testa?', 31, 6, 4],
+  ['Intelligenza artificiale', 'Un robot genera 14 immagini al minuto. Quante in 9 minuti?', 126, 'Il robot genera 14 immagini al minuto per 9 minuti. Ne scarti una su tre. Quante ne tieni?', 84, 14, 8],
+  ['Intelligenza artificiale', 'Il chatbot traduce 25 frasi in 7 lingue ciascuna. Quante traduzioni?', 175, 'Il chatbot traduce 25 frasi in 7 lingue. Per ogni lingua scarti 4 traduzioni. Quante restano?', 147, 25, 7],
+  ['Rolex', 'Un orologio anticipa di 7 secondi al giorno. Quanti secondi in due settimane?', 98, 'Il Rolex ritarda di 15 secondi e ne guadagna 7 al giorno. Dopo 14 giorni di quanti secondi anticipa?', 83, 14, 6],
+  ['Rolex', 'Quante ore ci sono in 8 giorni e mezzo?', 204, 'Da lunedì alle 9 a venerdì alle 17 della stessa settimana quante ore passano?', 104, 24, 8],
+  ['Judo', 'In palestra 56 judoka formano delle coppie. Quante coppie?', 28, 'In palestra ci sono 56 judoka. Otto fanno da arbitri. Quante coppie restano sul tatami?', 24, 8, 3],
+  ['Judo', 'Un torneo ha 12 gruppi da 7 judoka. Quanti atleti?', 84, 'Dodici gruppi da 7 judoka. Passano 2 atleti per gruppo. Quanti sono eliminati?', 60, 12, 7],
+  ['Farmaci', 'Quante confezioni in 15 cartoni da 12 scatole ciascuno?', 180, 'La farmacia riceve 15 cartoni da 12 scatole e ne restituisce 3 interi. Quante scatole tiene?', 144, 15, 6],
+  ['Farmaci', 'La farmacia apre alle 8 e chiude alle 13. Quanti minuti resta aperta?', 300, 'La farmacia apre alle 8 e chiude alle 13, con 25 minuti di pausa. Quanti minuti resta aperta?', 275, 60, 15],
+  ['Mucche', 'Ci sono 8 stalle con 16 mucche ciascuna. Quante mucche?', 128, 'In ciascuna di 8 stalle ci sono 16 mucche. Da ciascuna escono 5 mucche. Quante restano dentro in tutto?', 88, 16, 8],
+  ['Mucche', 'Il fattore ha 96 campanacci per 6 mandrie uguali. Quanti ne dà a ogni mandria?', 16, 'Il fattore divide 96 campanacci fra 6 mandrie uguali, tenendone 12 di scorta. Quanti a mandria?', 14, 9, 5],
+  ['Natale', 'Sull’albero ci sono 13 rami da 7 palline. Quante palline?', 91, 'Su 13 rami ci sono 7 palline ciascuno. Il gatto ne butta giù 19. Quante restano appese?', 72, 13, 8],
+  ['Natale', 'Servono 35 cm di nastro per ogni regalo. Quanti centimetri per 12 regali?', 420, 'Da 5 metri di nastro tagli 12 pezzi da 35 cm. Quanti centimetri ti rimangono?', 80, 35, 15],
+  ['Nostalgia', 'Sei rullini da 24 pose. Quante foto puoi scattare?', 144, 'Su ciascuno di 6 rullini da 24 pose lo zio mette il dito davanti a 5 foto. Quante foto salvi?', 114, 24, 9],
+  ['Nostalgia', 'Hai 9 cassette VHS da 3 ore. Quante ore puoi registrare?', 27, 'Hai 9 VHS da 3 ore. Su ciascuna c’è già mezz’ora di pubblicità. Quanti minuti liberi in tutto?', 1350, 90, 45],
+]
+for (const [topic, q, a] of extraNumbers) numbers.push([topic, q, a].join('|'))
 const words = {
   Melegnano: 'Castello,torre,re|Fiera,bancarella,folla|Fiume,acqua,ponte',
   Lodi: 'Duomo,chiesa,campanile|Ponte,fiume,attraversare|Formaggio,latte,grattugia',
@@ -220,4 +259,4 @@ const before = [
   'La pubblicazione dei Promessi sposi|L’unità d’Italia',
   'L’invenzione della stampa di Gutenberg|La scoperta dell’America da parte di Colombo',
 ]
-module.exports = { quiz, numbers, words, votes, icons, films, sayings, before }
+module.exports = { quiz, extraAlternatives, numbers, extraNumbers, words, votes, icons, films, sayings, before }

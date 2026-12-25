@@ -102,6 +102,7 @@ const presets = {
     final: 3,
   },
   'Prova veloce': { quiz: 1, draw: 1, mystery: 1, number: 1, vote: 1, final: 1 },
+  'Sfida a tema': { quiz: 13, tf: 4, final: 3 },
 }
 const shuffle = (a) => {
   a = [...a]

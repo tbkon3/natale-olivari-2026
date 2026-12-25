@@ -85,7 +85,12 @@ a parte, se vuoi. Ogni modalità ha le regole sulla TV.
 In scaletta usa + e − per il numero di turni e ↑ per spostare una
 manche. Con 0 la togli. Puoi scegliere uno o più temi. La prima manche
 della scaletta standard copre tutti i 13 temi con una domanda a testa.
-Se insisti a lungo su un solo tema possono tornare le stesse carte.
+Il catalogo offre 20 quiz per tema, 260 in tutto, e 44 domande numeriche.
+Per giocare solo con domande scegli "Sfida a tema" nella scaletta.
+In "Di cosa parliamo?" premi Nessuno e poi il tema che preferisci.
+Puoi anche selezionarne diversi. La sfida include 13 quiz, 4 vero
+o falso e 3 domande finali con puntata. Le modalità condividono le
+stesse carte e si può ripescare una domanda solo esaurito il suo tema.
 Per giocare con calma imposta Relax o Con calma. Puoi anche ridurre
 il movimento. Il comando audio è sulla TV.
 

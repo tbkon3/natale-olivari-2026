@@ -12,7 +12,7 @@ const {
   remaining,
   buzzer,
 } = require('./motore')
-const { quiz } = require('./contenuti')
+const { quiz, numbers } = require('./contenuti')
 const online = new Set(['uno', 'due', 'tre', 'quattro']),
   clone = structuredClone
 for (const rows of Object.values(quiz)) for (let row of rows) assert.equal(new Set(row.split('|')).size, 5)
@@ -147,10 +147,27 @@ console.log('Tutti i temi OK')
 const difficulty = require('./difficolta')
 const { mix, setDrawingTime } = require('./motore')
 for (const topic of themes) {
+  const rows = quiz[topic]
+  assert(rows.length >= 20)
+  assert.equal(difficulty.alternatives[topic].length, rows.length)
+  assert.equal(new Set(rows.map((row) => row.split('|')[0])).size, rows.length)
+  for (const alt of difficulty.alternatives[topic]) {
+    assert.equal(alt.split('|').length, 3)
+    assert(alt.split('|').every((s) => s.trim()))
+  }
+  const challenge = base()
+  challenge.deck = build({ plan: presets['Sfida a tema'], topics: [topic], scale: 1 }, [], [])
+  assert.equal(challenge.deck.length, 20)
+  assert(challenge.deck.every((c) => c.topic === topic))
+  assert.equal(new Set(challenge.deck.map((c) => c.q.split(' → ')[0])).size, 20)
+  difficulty.applyLevel(challenge, 0, true)
+  assert.equal(new Set(challenge.deck.map((c) => c.q.split(' → ')[0])).size, 20)
+  const count = numbers.filter((row) => row.startsWith(topic + '|')).length
+  assert(count >= 3)
   const g = base()
   g.deck = build(
     {
-      plan: { quiz: quiz[topic].length, tf: quiz[topic].length, number: 4, memory: 3, proverb: 3 },
+      plan: { quiz: rows.length, tf: rows.length, number: count, memory: 3, proverb: 3 },
       topics: [topic],
       scale: 1,
     },
@@ -167,7 +184,11 @@ for (const topic of themes) {
         assert(c.options.includes(c.a))
         assert(!c.options.includes(undefined))
       }
-      if (c.k === 'number') assert(Number.isInteger(c.a))
+      if (c.k === 'number') {
+        assert(Number.isInteger(c.a))
+        if (level) assert.notEqual(c.q, orig[i].q)
+      }
+      if (c.k === 'tf') assert.equal(c.q.endsWith(' → ' + c.note + ' … giusto?'), c.a === 'Vero')
       if (!level) {
         assert.equal(c.q, orig[i].q)
         assert.equal(c.a, orig[i].a)
