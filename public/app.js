@@ -233,7 +233,7 @@ socket.on('meta', (m) => {
     config = {
       plan: { ...Object.values(m.presets)[0] },
       pictures: 'both',
-      savedObjects: 3,
+      savedObjects: 5,
       topics: [...m.themes],
       scale: 1,
       auto: true,
@@ -812,13 +812,14 @@ function selectPictures(choice) {
 function choosePreset(index) {
   const plan = (config.plan = { ...Object.values(meta.presets)[index] })
   const preset = Object.keys(meta.presets)[index]
-  config.specials = preset === 'Miti alla prova' ? meta.specials.map((group) => group.topic)
+  config.autoSpecials = preset === 'Natale Olivari'
+  config.specials = config.autoSpecials || preset === 'Miti alla prova' ? meta.specials.map((group) => group.topic)
     : preset === 'Curiosità di Natale' ? ['Natale e tradizioni'] : []
   if (!config.topics.length) config.topics = [...meta.themes]
   config.groups = meta.groups.map((g) => g.id)
   config.pictures = 'both'
   const count = S.media.filter((x) => x.kind === 'photo').length
-  config.savedObjects = 3
+  config.savedObjects = plan.mystery || 3
   if (preset === 'Famosi e animali') {
     config.groups = config.groups.filter((id) => id !== 'icons')
     return
@@ -864,7 +865,11 @@ function pictureControls() {
     <small>${(plan.photo || 0) + (plan.mystery || 0)} turni · Ordine casuale a ogni partita.${!count ? ' Carica le foto in Contenuti.' : plan.photo > count ? ' Le foto si ripeteranno dopo il primo giro.' : ''}</small></section>`
 }
 function specialCount() {
-  return meta.specials.reduce((n, group) => n + (config.specials.includes(group.topic) ? group.count : 0), 0)
+  return meta.specials.reduce((n, group) => {
+    if (!config.specials.includes(group.topic)) return n
+    const ready = config.autoSpecials ? S.recall?.topics.find(([t]) => t === group.topic)?.[1].ready : undefined
+    return n + (ready ?? group.count)
+  }, 0)
 }
 function settings() {
   const { plan, topics, scale, auto, quiet } = config
@@ -884,7 +889,7 @@ function settings() {
   )
   return `<div class="grid"><div>
  <div class="card"><div class="row wide"><h2>La scaletta</h2><strong>~ ${Math.round(seconds / 60)} min</strong></div>
- <p>Stima senza pause, prenotazioni e preparazione dell’artista.</p>
+ <p><strong>${Object.values(plan).reduce((n, count) => n + count, 0)} turni · ${selectedCount} con spiegazione</strong><br>Stima senza pause, prenotazioni e preparazione dell’artista.</p>
  <div class="row wrap">${Object.keys(meta.presets)
    .map((x, i) => button('preset', x, 'small', i))
    .join('')}</div>
@@ -901,8 +906,9 @@ function settings() {
  ${difficultyControls(true)}${mixControls(true)}${drawingControls(true)}
  <div class="card"><h2>Di cosa parliamo?</h2><p>Temi per quiz, disegni, stime, mimo, parole vietate, vero o falso e finale.</p>
  <h3>Curiosità e miti</h3>
+ ${config.autoSpecials ? '<p>La memoria sceglie le curiosità disponibili. Quelle già escluse lasciano posto ai quiz ordinari.</p>' + button('allSpecials', 'Includi anche quelle già viste', 'small') : ''}
  <div class="row wrap">${meta.specials.map(({topic, count}) => button('special', (config.specials.includes(topic) ? '✓ ' : '') + esc(topic) + ' · ' + count, 'small ' + (config.specials.includes(topic) ? 'selected' : ''), topic)).join('')}</div>
- <p>${specialCount() ? selectedCount + ' domande con spiegazione su ' + eligible + ' turni tra quiz, vero o falso e finale. ' + (eligible < specialCount() ? 'Aumenta i turni per giocarle tutte.' : 'I turni rimanenti usano i temi qui sotto.') : 'Scegli una categoria per inserire domande con spiegazione nella partita.'}</p>
+ <p>${specialCount() ? selectedCount + ' domande con spiegazione su ' + eligible + ' turni tra quiz, vero o falso e finale. ' + (eligible < specialCount() ? 'Aumenta i turni per giocarle tutte.' : 'I turni rimanenti usano i temi qui sotto.') : config.specials.length ? 'Tutte le curiosità selezionate sono già in memoria.' : 'Scegli una categoria per inserire domande con spiegazione nella partita.'}</p>
  <p>20 quiz per tema. Per una <strong>Sfida a tema</strong> su un solo argomento, premi Nessuno e poi scegli il tuo preferito.</p>
  <div class="row wrap">${meta.themes.map((t) => button('theme', (topics.includes(t) ? '✓ ' : '') + esc(t), 'small ' + (topics.includes(t) ? 'selected' : ''), t)).join('')}</div>
  <div class="row">${button('all', 'Tutti', 'little')}${button('none', 'Nessuno', 'little')}</div></div>
@@ -1391,6 +1397,9 @@ stage.addEventListener('click', (e) => {
       break
     case 'pictures':
       selectPictures(v)
+      break
+    case 'allSpecials':
+      config.autoSpecials = false
       break
     case 'special': {
       const full = Object.keys(plan).length === 1 && plan.quiz === specialCount() && plan.quiz > 0

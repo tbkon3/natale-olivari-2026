@@ -83,7 +83,7 @@ const facts = require('./curiosita')
 const performers = ['draw', 'mime', 'taboo'],
   buzzer = [...performers, 'mystery', 'film', 'photo', 'proverb', 'wheel', 'song']
 const presets = {
-  'Natale Olivari': { quiz: 13, photo: 21, mystery: 3, draw: 4, number: 3, vote: 3, final: 2 },
+  'Natale Olivari': { quiz: 22, photo: 21, mystery: 5, draw: 4, number: 3, vote: 3, final: 2 },
   'Solo ritratti': { photo: 49 },
   'Cena in famiglia': { quiz: 13, draw: 6, mystery: 7, number: 6, vote: 7, final: 3 },
   'Gran varietà': {
@@ -180,21 +180,28 @@ function build(config, custom, media, ranks = new Map()) {
   )
   const deck = []
   const take = picker(custom, media, ranks, shuffle)
-  const groups = config.groups ?? (plan === presets['Famosi e animali'] ? Object.keys(categories).slice(1) : ['icons'])
+  const christmas = plan === presets['Natale Olivari']
+  const autoSpecials = config.autoSpecials ?? christmas
+  const groups = config.groups ?? (christmas ? Object.keys(categories)
+    : plan === presets['Famosi e animali'] ? Object.keys(categories).slice(1) : ['icons'])
   check(Array.isArray(groups) && (!plan.mystery || groups.length) && groups.every((k) => typeof k === 'string' && Object.hasOwn(categories, k)), 'Seleziona una categoria di immagini')
-  const requested = config.specials ?? (plan === presets['Miti alla prova'] ? facts.topics
+  const requested = config.specials ?? (christmas || plan === presets['Miti alla prova'] ? facts.topics
     : plan === presets['Curiosità di Natale'] || config.sheldon ? ['Natale e tradizioni'] : [])
   check(Array.isArray(requested) && requested.every((t) => facts.topics.includes(t)), 'Selezione curiosità non valida')
   const selected = facts.topics.filter((t) => requested.includes(t))
-  const available = selected.reduce((n, topic) => n + facts.rows[topic].length, 0)
-  const eligible = (plan.quiz || 0) + (plan.tf || 0) + (plan.final || 0)
+  // Nelle rivincite le curiosità già viste lasciano posto ai quiz ordinari.
+  const available = selected.flatMap((topic) => facts.rows[topic])
+    .filter((row) => !autoSpecials || !ranks.has(cardKey({ k: 'quiz', q: row.split('|')[0] }))).length
+  const regular = (plan.quiz || 0) + (plan.tf || 0)
+  const useFinal = !autoSpecials || regular < available
+  const eligible = regular + (useFinal ? plan.final || 0 : 0)
   const specialCount = Math.min(eligible, available)
   const slots = new Set(Array.from({ length: specialCount }, (_, i) =>
     Math.floor(((i + 0.5) * eligible) / specialCount)))
   let questionIndex = 0
   function make(k) {
     const isQuiz = ['quiz', 'tf', 'final'].includes(k)
-    const special = isQuiz && slots.has(questionIndex++)
+    const special = isQuiz && (k !== 'final' || useFinal) && slots.has(questionIndex++)
     if (isQuiz || k === 'vintage') {
       const vintage = k === 'vintage'
       const card = take('quiz', vintage ? ['Nostalgia'] : special ? selected : topics,
