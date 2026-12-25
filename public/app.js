@@ -798,7 +798,7 @@ function selectPictures(choice) {
   const available = S.media.filter((x) => x.kind === 'photo').length
   if (!available) return notify('Carica prima una foto in Contenuti.')
   config.pictures = choice
-  if (!plan.photo) plan.photo = Math.min(available, 30)
+  if (!plan.photo) plan.photo = Math.min(available, 21)
   if (choice === 'photos') {
     if (plan.mystery) config.savedObjects = plan.mystery
     delete plan.mystery
@@ -813,7 +813,7 @@ function choosePreset(index) {
     if (plan.mystery) delete plan.photo
     return
   }
-  if (plan.photo) plan.photo = Math.min(30, count)
+  if (plan.photo) plan.photo = plan.mystery ? Math.min(21, count) : count
   else if (plan.mystery) {
     // Per le scalette brevi, ripartisci i turni esistenti tra le due fonti.
     const n = plan.mystery
@@ -1303,7 +1303,10 @@ stage.addEventListener('click', (e) => {
       selectPictures(v)
       break
     case 'more':
-      plan[v] = Math.min(30, (plan[v] || 0) + 1)
+      plan[v] = Math.min(
+        v === 'photo' ? Math.max(49, S.media.filter((m) => m.kind === 'photo').length) : 30,
+        (plan[v] || 0) + 1,
+      )
       break
     case 'less':
       if (v === 'mystery' && plan.mystery === 1 && plan.photo) {

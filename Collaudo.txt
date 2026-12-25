@@ -14,14 +14,14 @@ Controlli sul gioco
   ripetizione del brano, attenuazione con gli effetti, arresto per la pausa
   e la prenotazione, precedenza al quiz musicale e ripresa del sottofondo.
   Nessuna riproduzione automatica sui telefoni dei giocatori o in regia.
-• Edizione di famiglia con 20 foto e 36 illustrazioni locali.
+• Edizione di famiglia con 49 foto e 36 illustrazioni locali.
   Il motore ha simulato 100 partite di Natale con controllo dei
-  doppioni, dei primi 13 nomi distinti e della distribuzione degli oggetti.
-  In Chrome, prova della selezione in regia e di una partita con 23
+  doppioni, dei primi 21 nomi distinti e della distribuzione degli oggetti.
+  In Chrome, prova della selezione in regia e di una partita con 52
   turni di riconoscimento su TV, TV leggera e telefono simulati.
 • 92 domande di base con quattro opzioni distinte.
 • Tutti i 13 temi selezionati anche singolarmente.
-• 207 turni simulati dal motore, su sei scalette. Inclusi tre
+• 237 turni simulati dal motore, su sei scalette. Inclusi tre
   turni per ciascuna delle 17 modalità, con test di parità, votazioni,
   prenotazione, cambio di risposta, salti di fase, puntate e storno.
 • Una partita breve da ingresso a podio in Chrome con regia, TV

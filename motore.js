@@ -81,8 +81,8 @@ const themes = Object.keys(quiz)
 const performers = ['draw', 'mime', 'taboo'],
   buzzer = [...performers, 'mystery', 'film', 'photo', 'proverb', 'wheel', 'song']
 const presets = {
-  'Natale Olivari': { quiz: 13, photo: 20, mystery: 3, draw: 4, number: 3, vote: 3, final: 2 },
-  'Solo ritratti': { photo: 20 },
+  'Natale Olivari': { quiz: 13, photo: 21, mystery: 3, draw: 4, number: 3, vote: 3, final: 2 },
+  'Solo ritratti': { photo: 49 },
   'Cena in famiglia': { quiz: 13, draw: 6, mystery: 7, number: 6, vote: 7, final: 3 },
   'Gran varietà': {
     quiz: 5,
@@ -164,7 +164,11 @@ function build(config, custom, media) {
     plan &&
       Object.keys(plan).length &&
       Object.keys(plan).every(
-        (k) => Object.hasOwn(modes, k) && Number.isInteger(plan[k]) && plan[k] > 0 && plan[k] <= 30,
+        (k) =>
+          Object.hasOwn(modes, k) &&
+          Number.isInteger(plan[k]) &&
+          plan[k] > 0 &&
+          plan[k] <= (k === 'photo' ? Math.max(49, media.filter((m) => m.kind === 'photo').length) : 30),
       ),
     'Controlla le quantità nella scaletta',
   )
@@ -184,8 +188,10 @@ function build(config, custom, media) {
           byName.get(name).push(photo)
         }
         const ordered = []
+        // Dai la stessa probabilità di aprire la manche anche a chi ha una sola foto.
+        const rotation = shuffle([...byName.values()])
         while (ordered.length < items.length) {
-          for (const row of byName.values()) if (row.length) ordered.push(row.pop())
+          for (const row of rotation) if (row.length) ordered.push(row.pop())
         }
         bags[key] = ordered.reverse()
       }

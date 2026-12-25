@@ -213,14 +213,18 @@ for (let run = 0; run < 30; run++) {
 }
 console.log('Difficoltà, progressione, tempo di disegno e ordine dei giochi OK')
 {
-  const media = Array.from({ length: 20 }, (_, i) => ({
-    kind: 'photo',
-    id: 'foto' + i,
-    a: 'Persona ' + (i % 13),
-  }))
+  const { DatabaseSync } = require('node:sqlite')
+  const seed = new DatabaseSync(require('node:path').join(__dirname, 'contenuti/ritratti.sqlite'), {
+    readOnly: true,
+  })
+  const media = seed.prepare("SELECT id, kind, a FROM media WHERE kind='photo'").all()
+  seed.close()
+  assert.equal(media.length, 49)
   const make = (plan) => build({ plan, topics: themes, scale: 1 }, [], media)
   const photos = make(presets['Solo ritratti'])
-  assert.equal(photos.length, 20)
+  assert.equal(photos.length, 49)
+  assert.equal(new Set(photos.map((c) => c.file)).size, 49)
+  assert.equal(new Set(photos.slice(0, 21).map((c) => c.a)).size, 21)
   assert(photos.every((c) => c.k === 'photo' && !c.pic))
   const seen = new Set()
   for (let run = 0; run < 100; run++) {
@@ -230,10 +234,10 @@ console.log('Difficoltà, progressione, tempo di disegno e ordine dei giochi OK'
     const images = g.deck.filter((c) => c.gallery)
     const people = images.filter((c) => c.k === 'photo')
     const objects = images.filter((c) => c.k === 'mystery')
-    assert.equal(images.length, 23)
-    assert(images.every((c, i) => c.total === 23 && c.j === i + 1 && c.round === images[0].round))
-    assert.equal(new Set(people.map((c) => c.file)).size, 20)
-    assert.equal(new Set(people.slice(0, 13).map((c) => c.a)).size, 13)
+    assert.equal(images.length, 24)
+    assert(images.every((c, i) => c.total === 24 && c.j === i + 1 && c.round === images[0].round))
+    assert.equal(new Set(people.map((c) => c.file)).size, 21)
+    assert.equal(new Set(people.map((c) => c.a)).size, 21)
     assert.equal(new Set(objects.map((c) => c.pic)).size, 3)
     assert(objects[0].j <= 8 && objects[2].j >= 15)
     assert(g.deck.slice(-2).every((c) => c.k === 'final'))
