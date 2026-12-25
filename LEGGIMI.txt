@@ -104,9 +104,10 @@ a parte, se vuoi. Ogni modalità ha le regole sulla TV.
 In scaletta usa + e − per il numero di turni e ↑ per spostare una
 manche. Con 0 la togli. Puoi scegliere uno o più temi. La prima manche
 della scaletta standard copre tutti i 13 temi con una domanda a testa.
-Il catalogo offre 260 quiz sui 13 temi, 13 speciali e 44 domande numeriche.
+Il catalogo offre 260 quiz sui 13 temi, 14 speciali e 44 domande numeriche.
 "Curiosità di Natale" propone 3 quiz. "Miti alla prova" li include insieme
-a 4 domande su misteri e religione, 3 sullo zodiaco e 3 sulle bollicine.
+a 4 domande su misteri e religione, 3 sullo zodiaco, 3 sulle bollicine
+e una sulle fatture elettroniche nella categoria "Fisco e burocrazia".
 Alla soluzione compaiono la spiegazione e la firma per 18 secondi in automatico.
 Per giocare solo una categoria seleziona "Miti alla prova" e spegni le altre
 in "Di cosa parliamo?" sotto "Curiosità e miti". Puoi anche inserire le

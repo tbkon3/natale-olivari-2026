@@ -90,6 +90,16 @@ Tappo ermetico e frigorifero. Il cucchiaino lascia uscire il gas. Con un tappo a
 
 [ACS Omega · CO₂ nella birra](https://pubs.acs.org/doi/10.1021/acsomega.1c00256)
 
+## Fisco e burocrazia
+
+**14. La srl dello zio conserva a norma le fatture elettroniche. Deve tenere anche le stampe per 10 anni?**
+
+No, basta la conservazione digitale a norma. Per la srl i 10 anni valgono anche per le fatture elettroniche. La stampante può andare in ferie! Il servizio gratuito dell’Agenzia delle Entrate richiede adesione. La sola consultazione non basta.
+
+Il termine civilistico ordinario riguarda le imprese soggette agli obblighi contabili. Una stampa di cortesia e una fattura nata su carta sono due casi diversi. Per eliminare un originale cartaceo ancora soggetto a conservazione bisogna prima completare la procedura di dematerializzazione a norma. La sola adesione al servizio per le fatture elettroniche non digitalizza il vecchio archivio.
+
+[Codice civile · art. 2220](https://def.finanze.it/DocTribFrontend/getAttoNormativoDetail.do?ACTION=getArticolo&articolo=Articolo+2220&codiceOrdinamento=0000000000022200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000&id=%7B9E93F1BE-06AE-4F24-8E9D-B838F7E0C2E6%7D) · [DPR 633/1972 · art. 39](https://def.finanze.it/DocTribFrontend/executePrintArticolo.do?articolo=Articolo+39&codiceOrdinamento=0000000000000390000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000&id=%7B75A4827C-3766-4ECC-9C45-00C8D6CDC552%7D#page=1) · [Agenzia delle Entrate · Adesione al servizio](https://assistenzafe.agenziaentrate.gov.it/FatturazioneUIKIT/fatture-e-corrispettiviassistenza-on-line-40.html) · [DM 17 giugno 2014 · art. 4](https://www.gazzettaufficiale.it/eli/gu/2014/06/26/146/sg/pdf#page=6)
+
 ### Come leggere i risultati
 
 La precessione riguarda un sistema di coordinate. Le capacità predittive dell’astrologia si controllano invece con osservazioni e confronti statistici. Nel test di Carlson contano le prime scelte fra tre profili.

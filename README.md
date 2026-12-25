@@ -30,7 +30,7 @@ Tra due partite puoi usare **Azzera memoria**. Le classifiche, i file e le impos
 
 Il catalogo comprende 260 quiz e 44 domande numeriche. Per giocare su un solo argomento, scegli **Sfida a tema** nella scaletta e, in **Di cosa parliamo?**, premi **Nessuno** e seleziona il tema. Giocherete 13 quiz, 4 vero o falso e 3 domande finali. Puoi anche combinare più temi.
 
-**Curiosità di Natale** contiene le tre domande sui Saturnali, i rami sempreverdi e Newton. **Miti alla prova** include anche i misteri religiosi, l’astrologia e le bollicine, per un totale di 13 domande. La regia può scegliere i gruppi in **Di cosa parliamo? → Curiosità e miti**. La spiegazione e la firma compaiono solo alla soluzione. [Fonti e approfondimenti](licenze/Curiosita.md).
+**Curiosità di Natale** contiene le tre domande sui Saturnali, i rami sempreverdi e Newton. **Miti alla prova** include anche i misteri religiosi, l’astrologia, le bollicine e le fatture elettroniche, per un totale di 14 domande. La regia può scegliere i gruppi in **Di cosa parliamo? → Curiosità e miti**. La spiegazione e la firma compaiono solo alla soluzione. [Fonti e approfondimenti](licenze/Curiosita.md).
 
 In **La scaletta → Immagini da indovinare** scegli **Foto + immagini** oppure **Solo foto**. La scaletta **Natale Olivari** sorteggia 21 foto e 3 immagini dalle categorie abilitate. A parità di precedenza alterna i familiari. Con **Solo ritratti** giochi tutte le 49 foto di famiglia. Il primo che si prenota risponde a voce e la regia convalida.
 

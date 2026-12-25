@@ -79,6 +79,12 @@ const items = [
     why: 'Il cucchiaino lascia uscire il gas. Con un tappo adatto la CO₂ si accumula sopra la birra e ne limita la perdita. A parità di pressione, il liquido freddo trattiene più CO₂. È la stessa fisica dello spumante.',
     signature: 'Legge di Henry · ACS Omega, 2021',
   },
+  {
+    topic: 'Fisco e burocrazia',
+    row: 'La srl dello zio conserva a norma le fatture elettroniche. Deve tenere anche le stampe per 10 anni?|No, basta la conservazione digitale a norma|Sì, per ogni fattura|Sì, ma solo per quelle ricevute|Sì, in un faldone benedetto|Sì, solo sopra i 1.000 euro|Sì, solo per quelle emesse|Sì, per le fatture di dicembre',
+    why: 'Per la srl i 10 anni valgono anche per le fatture elettroniche. La stampante può andare in ferie! Il servizio gratuito dell’Agenzia delle Entrate richiede adesione. La sola consultazione non basta.',
+    signature: 'Art. 2220 c.c. · Agenzia delle Entrate',
+  },
 ]
 const topics = [...new Set(items.map((item) => item.topic))]
 const rows = Object.fromEntries(topics.map((topic) =>
