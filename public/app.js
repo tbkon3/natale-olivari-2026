@@ -719,12 +719,15 @@ function result() {
  ${C.fact ? `<div class="revealBio">${clue()}<div><strong>${esc(C.tag)}</strong><h1>${esc(o.a)}</h1><p>${esc(C.fact)}</p></div></div>`
     : `${['mystery', 'photo'].includes(k) ? clue() : ''}<h1>${esc(o.a)}${o.note ? ' · ' + esc(o.note) : ''}</h1>`}
  ${k === 'final' ? '<p>Il punteggio si scopre sul podio.</p>' : ''}
- ${tv && ['quiz', 'number', 'tf', 'before', 'vintage', 'vote', 'memory', 'film'].includes(k) ? '<p class="banter">' + banter[S.i % banter.length] + '</p>' : ''}
+ ${C.explanation ? explanation() : tv && ['quiz', 'number', 'tf', 'before', 'vintage', 'vote', 'memory', 'film'].includes(k) ? '<p class="banter">' + banter[S.i % banter.length] + '</p>' : ''}
  ${k === 'draw' ? pad() : ''}
  ${o.votes ? `<div class="bars">${o.votes.map(([id, n]) => `<div class="row">${nameOf(id)}<div class="bar" style="width:${(n / o.votes[0][1]) * 55}%"></div>${n}</div>`).join('')}</div>` : ''}
  ${o.counts ? `<div class="counts">${o.counts.map((n, i) => `<span class="${C.options[i] === o.a ? 'right' : ''}">${'ABCD'[i]} · ${n}</span>`).join('')}</div>` : ''}
  ${k !== 'vote' ? `<div class="winners">${o.rows.map((r) => `<div class="chip">${avatar(player(r.id))} ${nameOf(r.id)} ${r.value != null ? ' · ' + r.value : ''} <b>${plus(r.delta)}</b></div>`).join('')}</div>` : ''}
  ${phone ? reactionBar() : ''}</div>`
+}
+function explanation() {
+  return `<div class="quizWhy"><strong>Lo sapevi? · Episodio ${esc(C.explanation.episode)}</strong><p>${esc(C.explanation.text)}</p></div>`
 }
 function prepareDrawing() {
   const artist = player(S.actor)
@@ -868,6 +871,7 @@ function settings() {
     0,
   )
   if (plan.photo && plan.mystery) seconds -= 12
+  if (config.sheldon) seconds += 6 * Math.min(3, (plan.quiz || 0) + (plan.tf || 0) + (plan.final || 0))
   let list = [...Object.keys(plan), ...Object.keys(meta.modes).filter((k) => !plan[k])].filter(
     (k) => (k !== 'photo' && k !== 'mystery') || (!!plan[k] && (k === 'photo' || !plan.photo)),
   )
@@ -889,8 +893,8 @@ function settings() {
  </div></div><div>
  ${difficultyControls(true)}${mixControls(true)}${drawingControls(true)}
  <div class="card"><h2>Di cosa parliamo?</h2><p>Temi per quiz, disegni, stime, mimo, parole vietate, vero o falso e finale.</p>
- ${button('sheldon', (config.sheldon ? '✓ ' : '') + 'Speciale Sheldon · 15 domande', 'small ' + (config.sheldon ? 'selected' : ''))}
- ${config.sheldon ? '<p>Sheldon sostituisce i temi di quiz, vero o falso e finale. Gli altri giochi seguono i temi qui sotto.</p>' : ''}
+ ${button('sheldon', (config.sheldon ? '✓ ' : '') + 'Speciale Sheldon · 3 domande', 'small ' + (config.sheldon ? 'selected' : ''))}
+ ${config.sheldon ? '<p>Fino a tre domande con spiegazione fra quiz, vero o falso e finale. Gli altri turni usano i temi selezionati.</p>' : ''}
  <p>20 quiz per tema. Per una <strong>Sfida a tema</strong> su un solo argomento, premi Nessuno e poi scegli il tuo preferito.</p>
  <div class="row wrap">${meta.themes.map((t) => button('theme', (topics.includes(t) ? '✓ ' : '') + esc(t), 'small ' + (topics.includes(t) ? 'selected' : ''), t)).join('')}</div>
  <div class="row">${button('all', 'Tutti', 'little')}${button('none', 'Nessuno', 'little')}</div></div>
@@ -926,6 +930,7 @@ function controls() {
  <h2>${esc(C.q)}</h2>
  ${C.k !== 'vote' ? `<div class="solution">Soluzione · ${esc(C.a)} ${C.ban && C.k === 'taboo' ? ' / Evita ' + C.ban.map(esc).join(', ') : ''}</div>` : ''}
  ${C.fact ? '<p>' + esc(C.fact) + '</p>' : ''}
+ ${C.explanation ? explanation() : ''}
  ${p === 'live' && C.k === 'draw' && !S.buzz ? pad() + '<p>Chi indovina preme LO SO! e risponde a voce. Qui compariranno i pulsanti per assegnare i punti.</p>' : ''}
  ${p === 'live' && S.fog ? fogAmounts() : ''}
  ${S.offer?.fee ? '<p>Nuovo tentativo già addebitato · −' + S.offer.fee + ' pt</p>' : ''}

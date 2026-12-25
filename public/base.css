@@ -165,6 +165,12 @@ svg {
   width: 55vh;
   margin: auto;
 }
+.quizWhy {
+  margin: 3vh auto;
+  max-width: 80%;
+  font-size: 3.8vh;
+  line-height: 1.35;
+}
 .bio {
   display: table;
   width: 92%;

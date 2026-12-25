@@ -19,13 +19,13 @@ Controlli sul gioco
   doppioni, dei primi 21 nomi distinti e della distribuzione degli oggetti.
   In Chrome, prova della selezione in regia e di una partita con 52
   turni di riconoscimento su TV, TV leggera e telefono simulati.
-• 260 quiz di base, 15 quiz di Sheldon, 44 domande numeriche.
+• 260 quiz di base, 3 quiz di Sheldon, 44 domande numeriche.
 • In Chrome, 20 turni Famosi e animali con controllo di foto e schede
   su TV, TV leggera e telefono. Schede visibili alla soluzione.
-  Partita completa di Natale con Sheldon, con 15 domande diverse.
+  Speciale Sheldon con le sole domande 1, 2 e 6 e spiegazioni alla soluzione.
 • Sfida a tema verificata su ciascuno dei 13 argomenti, con 20 domande
   distinte. Partita su Melegnano da ingresso a podio in Chrome.
-• 292 turni simulati dal motore, su nove scalette. Inclusi tre
+• 280 turni simulati dal motore, su nove scalette. Inclusi tre
   turni per ciascuna delle 17 modalità, con test di parità, votazioni,
   prenotazione, cambio di risposta, salti di fase, puntate e storno.
 • Una partita breve da ingresso a podio in Chrome con regia, TV

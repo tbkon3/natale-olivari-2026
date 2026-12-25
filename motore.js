@@ -104,7 +104,7 @@ const presets = {
   'Prova veloce': { quiz: 1, draw: 1, mystery: 1, number: 1, vote: 1, final: 1 },
   'Sfida a tema': { quiz: 13, tf: 4, final: 3 },
   'Famosi e animali': { mystery: 20 },
-  'Natale con Sheldon': { quiz: 10, tf: 3, final: 2 },
+  'Natale con Sheldon': { quiz: 3 },
 }
 const shuffle = (a) => {
   a = [...a]
@@ -204,6 +204,11 @@ function build(config, custom, media) {
   const groups = config.groups ?? (plan === presets['Famosi e animali'] ? Object.keys(categories).slice(1) : ['icons'])
   check(Array.isArray(groups) && (!plan.mystery || groups.length) && groups.every((k) => typeof k === 'string' && Object.hasOwn(categories, k)), 'Seleziona una categoria di immagini')
   const sheldon = config.sheldon ?? plan === presets['Natale con Sheldon']
+  const eligible = (plan.quiz || 0) + (plan.tf || 0) + (plan.final || 0)
+  const specialCount = sheldon ? Math.min(eligible, quiz['Sheldon Cooper'].length) : 0
+  const slots = new Set(Array.from({ length: specialCount }, (_, i) =>
+    Math.floor(((i + 0.5) * eligible) / specialCount)))
+  let questionIndex = 0
   const pool = Object.keys(quiz).flatMap((t) => quiz[t].map((line) => ({ topic: t, row: line.split('|') })))
   let recognition = []
   function nextPicture() {
@@ -221,13 +226,12 @@ function build(config, custom, media) {
     return recognition.shift()
   }
   function make(k) {
-    let topic = take(
-      performers.includes(k) ? 'actorTopics' : ['quiz', 'tf', 'final'].includes(k) ? 'themes' : k + 'Topics',
-      topics,
-    )
+    const isQuiz = ['quiz', 'tf', 'final'].includes(k)
+    const special = isQuiz && slots.has(questionIndex++)
+    let topic = special ? 'Sheldon Cooper'
+      : take(performers.includes(k) ? 'actorTopics' : isQuiz ? 'themes' : k + 'Topics', topics)
     if (['quiz', 'final', 'tf', 'vintage'].includes(k)) {
       if (k === 'vintage') topic = 'Nostalgia'
-      else if (sheldon) topic = 'Sheldon Cooper'
       const index = priority.findIndex((x) => x.topic === topic)
       const card =
         index < 0
@@ -589,7 +593,7 @@ function settle(g, winner) {
   }
   g.offer = null
   g.outcome = out
-  startPhase(g, 'result', 10)
+  startPhase(g, 'result', c.topic === 'Sheldon Cooper' ? 16 : 10)
 }
 function answer(g, id, v) {
   const left = remaining(g)

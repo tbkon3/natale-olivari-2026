@@ -16,7 +16,7 @@ Se il browser della TV resta fermo all’avvio, prova il percorso `/tv-base`. Qu
 
 Il catalogo comprende 260 quiz e 44 domande numeriche. Per giocare su un solo argomento, scegli **Sfida a tema** nella scaletta e, in **Di cosa parliamo?**, premi **Nessuno** e seleziona il tema. Giocherete 13 quiz, 4 vero o falso e 3 domande finali. Puoi anche combinare più temi.
 
-**Natale con Sheldon** aggiunge 15 quiz facoltativi sulle tradizioni e le stranezze di Sheldon Cooper. Le [fonti degli episodi](licenze/Sheldon.md) contengono i riferimenti per la regia.
+**Natale con Sheldon** propone i tre quiz scelti dalla famiglia sui Saturnali, i rami sempreverdi e Isaac Newton. La spiegazione e il riferimento all’episodio compaiono solo alla soluzione. Attiva **Speciale Sheldon** in altre scalette per distribuire fino a tre domande senza ripeterle. [Fonti degli episodi](licenze/Sheldon.md).
 
 In **La scaletta → Immagini da indovinare** scegli **Foto + immagini** oppure **Solo foto**. La scaletta **Natale Olivari** sorteggia una foto per ciascuno dei 21 nomi e 3 immagini dalle categorie abilitate. Con **Solo ritratti** giochi tutte le 49 foto di famiglia. Il primo che si prenota risponde a voce e la regia convalida.
 

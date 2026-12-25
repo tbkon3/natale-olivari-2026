@@ -5,6 +5,7 @@ const { randomUUID } = require('node:crypto')
 const Occhio = require('./public/occhio')
 const { icons } = require('./contenuti')
 const { byFile, categories, portraits } = require('./riconoscimento')
+const sheldon = require('./sheldon')
 const { applyLevel, settings: levelSettings } = require('./difficolta')
 const {
   retry,
@@ -227,6 +228,11 @@ function view(s, players) {
       }
     }
     if (phase === 'watch') card.pic = c.pic
+    if (phase === 'result' && c.topic === 'Sheldon Cooper') {
+      const question = (c.original?.q || c.q).split(' → ')[0]
+      const item = sheldon.find((entry) => entry.row.split('|')[0] === question)
+      if (item) card.explanation = { text: item.why, episode: item.episode }
+    }
     if (phase === 'result' && byFile.has(c.file)) {
       const { tag, fact } = byFile.get(c.file)
       Object.assign(card, { tag, fact })

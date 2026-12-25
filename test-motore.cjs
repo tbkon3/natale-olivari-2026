@@ -168,9 +168,20 @@ const { mix, setDrawingTime } = require('./motore')
   assert.throws(() => make(1, ['invalid']))
   const special = base()
   special.deck = build({ plan: { ...presets['Natale con Sheldon'] }, scale: 1, topics: themes, sheldon: true }, [], [])
+  const selected = require('./sheldon')
+  assert.deepEqual(selected.map((x) => x.id), [1, 2, 6])
+  assert.equal(special.deck.length, 3)
+  assert(selected.every((x) => x.why && x.episode && special.deck.some((c) => c.q === x.row.split('|')[0])))
+  for (const plan of [{quiz: 1}, {tf: 2}, {final: 3}, {quiz: 13, tf: 4, final: 3}]) {
+    const mixed = build({plan, scale: 1, topics: ['Natale'], sheldon: true}, [], [])
+    const specialCards = mixed.filter((c) => c.topic === 'Sheldon Cooper')
+    assert.equal(specialCards.length, Math.min(3, mixed.length))
+    assert.equal(new Set(specialCards.map((c) => c.q.split(' → ')[0])).size, specialCards.length)
+    assert(mixed.every((c) => c.topic === 'Natale' || c.topic === 'Sheldon Cooper'))
+  }
   for (const level of difficulty.levels) {
     difficulty.applyLevel(special, level, false)
-    assert.equal(new Set(special.deck.map((c) => c.q.split(' → ')[0])).size, 15)
+    assert.equal(new Set(special.deck.map((c) => c.q.split(' → ')[0])).size, 3)
     for (const c of special.deck) {
       assert.equal(c.topic, 'Sheldon Cooper')
       assert.equal(c.level, level)
@@ -178,7 +189,7 @@ const { mix, setDrawingTime } = require('./motore')
       assert.equal(new Set(c.options).size, c.options.length)
     }
   }
-  console.log('20 nuove immagini, rotazione delle categorie e 15 domande di Sheldon OK')
+  console.log('20 nuove immagini, rotazione delle categorie e domande 1, 2 e 6 di Sheldon OK')
 }
 for (const topic of themes) {
   const rows = quiz[topic]

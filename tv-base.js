@@ -67,6 +67,7 @@ function frame(s, modes, lines, cheers, last) {
     if (p === 'result') {
       const o = s.outcome
       main = `<h2>${o.winner ? name(o.winner) + ' ha indovinato!' : 'La risposta'}</h2><h1>${esc(o.a)} ${esc(o.note)}</h1>${image}`
+      if (c.explanation) main += `<div class="quizWhy"><strong>Lo sapevi? · Episodio ${esc(c.explanation.episode)}</strong><br>${esc(c.explanation.text)}</div>`
       if (c.fact) main = `<h2>${o.winner ? name(o.winner) + ' ha indovinato!' : 'La risposta'}</h2>
         <div class="bio">${image}<div><strong>${esc(c.tag)}</strong><h1>${esc(o.a)}</h1>${esc(c.fact)}</div></div>`
       foot = o.votes
