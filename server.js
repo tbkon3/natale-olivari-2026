@@ -51,6 +51,7 @@ db.exec(`PRAGMA journal_mode=WAL;
  CREATE TABLE IF NOT EXISTS history (id TEXT PRIMARY KEY, day TEXT, result TEXT, log TEXT);
  CREATE TABLE IF NOT EXISTS custom (id TEXT PRIMARY KEY, topic TEXT, row TEXT);
  CREATE TABLE IF NOT EXISTS media (id TEXT PRIMARY KEY, kind TEXT, a TEXT, bytes BLOB);`)
+require('./ritratti')(db)
 const saveStmt = db.prepare('INSERT OR REPLACE INTO state VALUES(1,?)')
 let g = JSON.parse(db.prepare('SELECT game FROM state').get()?.game || 'null') || base()
 g.rules ??= Occhio.defaults()
