@@ -176,7 +176,12 @@ const { mix, setDrawingTime } = require('./motore')
   assert.equal(christmas.length, 3)
   assert(christmas.every((c) => facts.lookup(c).signature.includes('Sheldon Cooper')))
   special.deck = pack({...presets['Miti alla prova']}, facts.topics)
-  assert.equal(special.deck.length, 14)
+  assert.equal(special.deck.length, 16)
+  const [iss] = pack({quiz: 1}, ['Spazio e gravità'])
+  const [euro] = pack({quiz: 1}, ['Euro digitale'])
+  assert.match(facts.lookup(iss).why, /90%/)
+  assert.match(euro.a, /test con utenti selezionati/)
+  assert.match(facts.lookup(euro).why, /data per tutti è ancora da decidere/)
   const [invoice] = pack({quiz: 1}, ['Fisco e burocrazia'])
   assert.match(invoice.a, /^No, basta la conservazione digitale a norma/)
   assert.match(facts.lookup(invoice).why, /sola consultazione non basta/)
@@ -205,7 +210,7 @@ const { mix, setDrawingTime } = require('./motore')
       assert.equal(new Set(c.options).size, c.options.length)
     }
   }
-  console.log('20 immagini, categorie, 14 curiosità con fonti e difficoltà OK')
+  console.log('20 immagini, categorie, 16 curiosità con fonti e difficoltà OK')
 }
 for (const topic of themes) {
   const rows = quiz[topic]

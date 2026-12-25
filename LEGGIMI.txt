@@ -17,8 +17,8 @@ documentati dai movimenti dei punti. Le vecchie classifiche restano.
 EDIZIONE DI FAMIGLIA
 
 "Natale Olivari" propone 60 turni misti, circa 39 minuti di timer.
-Con la memoria vuota giochi tutte le 14 curiosità prima del finale,
-10 quiz ordinari inclusi i 2 finali, 4 disegni, 3 stime e 3 votazioni
+Con la memoria vuota giochi tutte le 16 curiosità prima del finale,
+8 quiz ordinari inclusi i 2 finali, 4 disegni, 3 stime e 3 votazioni
 oltre alle foto e alle immagini. Con "Sempre nuove" le curiosità già
 viste lasciano posto ai quiz ordinari. Per rigiocarle seleziona
 "Includi anche quelle già viste" sotto "Curiosità e miti".
@@ -108,10 +108,10 @@ a parte, se vuoi. Ogni modalità ha le regole sulla TV.
 
 In scaletta usa + e − per il numero di turni e ↑ per spostare una
 manche. Con 0 la togli. Puoi scegliere uno o più temi.
-Il catalogo offre 260 quiz sui 13 temi, 14 speciali e 44 domande numeriche.
+Il catalogo offre 260 quiz sui 13 temi, 16 speciali e 44 domande numeriche.
 "Curiosità di Natale" propone 3 quiz. "Miti alla prova" li include insieme
-a 4 domande su misteri e religione, 3 sullo zodiaco, 3 sulle bollicine
-e una sulle fatture elettroniche nella categoria "Fisco e burocrazia".
+a 4 domande su misteri e religione, 3 sullo zodiaco, 3 sulle bollicine,
+una sulle fatture, una sulla gravità a bordo della ISS e una sull’euro digitale.
 Alla soluzione compaiono la spiegazione e la firma per 18 secondi in automatico.
 Per giocare solo una categoria seleziona "Miti alla prova" e spegni le altre
 in "Di cosa parliamo?" sotto "Curiosità e miti". Puoi anche inserire le

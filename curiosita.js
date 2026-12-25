@@ -85,6 +85,18 @@ const items = [
     why: 'Per la srl i 10 anni valgono anche per le fatture elettroniche. La stampante può andare in ferie! Il servizio gratuito dell’Agenzia delle Entrate richiede adesione. La sola consultazione non basta.',
     signature: 'Art. 2220 c.c. · Agenzia delle Entrate',
   },
+  {
+    topic: 'Spazio e gravità',
+    row: 'Sulla Stazione Spaziale Internazionale fluttuano sia l’astronauta sia il suo panettone. Perché?|Cadono insieme alla stazione|Lì la gravità è zero|La Luna annulla la gravità terrestre|Il panettone è lievitato troppo|La cabina scherma la gravità|Il vuoto cancella il peso|I motori li spingono verso l’alto',
+    why: 'A circa 400 km di quota la gravità è ancora quasi il 90% di quella al suolo. Tutto cade insieme verso la Terra. La stazione corre così veloce di lato che, mentre cade, segue la curvatura terrestre e resta in orbita.',
+    signature: 'NASA · Microgravità e caduta libera',
+  },
+  {
+    topic: 'Euro digitale',
+    row: 'Lo zio vuole pagare il caffè in euro digitali. Che cosa prevede la BCE per la seconda metà del 2027?|Un test con utenti selezionati|Il lancio per tutti|Il ritiro delle banconote|Il resto in gettoni del bar|Il blocco dei pagamenti in contanti|La conversione automatica dei conti|Una nuova valuta con un suo cambio',
+    why: 'Il test coinvolgerà personale dell’Eurosistema. La data per tutti è ancora da decidere. Con l’euro digitale pagheresti in moneta di banca centrale, anche senza Internet. Potresti ancora usare il contante.',
+    signature: 'BCE · Dicembre 2026',
+  },
 ]
 const topics = [...new Set(items.map((item) => item.topic))]
 const rows = Object.fromEntries(topics.map((topic) =>

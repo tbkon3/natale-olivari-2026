@@ -100,6 +100,26 @@ Il termine civilistico ordinario riguarda le imprese soggette agli obblighi cont
 
 [Codice civile · art. 2220](https://def.finanze.it/DocTribFrontend/getAttoNormativoDetail.do?ACTION=getArticolo&articolo=Articolo+2220&codiceOrdinamento=0000000000022200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000&id=%7B9E93F1BE-06AE-4F24-8E9D-B838F7E0C2E6%7D) · [DPR 633/1972 · art. 39](https://def.finanze.it/DocTribFrontend/executePrintArticolo.do?articolo=Articolo+39&codiceOrdinamento=0000000000000390000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000&id=%7B75A4827C-3766-4ECC-9C45-00C8D6CDC552%7D#page=1) · [Agenzia delle Entrate · Adesione al servizio](https://assistenzafe.agenziaentrate.gov.it/FatturazioneUIKIT/fatture-e-corrispettiviassistenza-on-line-40.html) · [DM 17 giugno 2014 · art. 4](https://www.gazzettaufficiale.it/eli/gu/2014/06/26/146/sg/pdf#page=6)
 
+## Spazio e gravità
+
+**15. Sulla Stazione Spaziale Internazionale fluttuano sia l’astronauta sia il suo panettone. Perché?**
+
+Cadono insieme alla stazione. A circa 400 km di quota la gravità è ancora quasi il 90% di quella al suolo. Tutto cade insieme verso la Terra. La stazione corre così veloce di lato che, mentre cade, segue la curvatura terrestre e resta in orbita.
+
+In cabina anche il pavimento cade con l’equipaggio. Per questo gli astronauti non sentono la consueta spinta del pavimento sotto i piedi. La gravità fornisce l’accelerazione che curva la traiettoria della stazione.
+
+[NASA · Come si crea la microgravità](https://ntrs.nasa.gov/api/citations/20170005789/downloads/20170005789.pdf#page=4)
+
+## Euro digitale
+
+**16. Lo zio vuole pagare il caffè in euro digitali. Che cosa prevede la BCE per la seconda metà del 2027?**
+
+Un test con utenti selezionati. Il test coinvolgerà personale dell’Eurosistema. La data per tutti è ancora da decidere. Con l’euro digitale pagheresti in moneta di banca centrale, anche senza Internet. Potresti ancora usare il contante.
+
+Con una carta di debito usi di solito i soldi sul conto presso la tua banca. L’euro digitale sarebbe moneta pubblica, come le banconote, da usare anche per pagamenti tra persone. Dopo l’accordo politico del dicembre 2026, la BCE potrà decidere se emetterlo e fissare una data solo dopo l’entrata in vigore del regolamento.
+
+[BCE · Progetto pilota](https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261202~8d3afd2a05.en.html) · [BCE · Come funzionerebbe e quando potrebbe arrivare](https://www.ecb.europa.eu/euro/digital_euro/faqs/html/ecb.faq_digital_euro.it.html) · [Consiglio UE · Accordo politico](https://www.consilium.europa.eu/it/press/press-releases/2026/12/10/single-currency-package-council-and-parliament-secure-agreement-on-digital-euro-and-cash-safeguards/)
+
 ### Come leggere i risultati
 
 La precessione riguarda un sistema di coordinate. Le capacità predittive dell’astrologia si controllano invece con osservazioni e confronti statistici. Nel test di Carlson contano le prime scelte fra tre profili.

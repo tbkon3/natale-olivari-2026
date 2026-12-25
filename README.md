@@ -1,6 +1,6 @@
 # Olivari Show! 🎄
 
-Gioco di Natale per tutta la famiglia. La TV mostra le domande, i giocatori rispondono dal telefono e il conduttore gestisce turni e punteggi dalla regia. La scaletta **Natale Olivari** propone 60 turni misti, circa 39 minuti di timer. La prima partita con memoria vuota comprende tutte le 14 curiosità, 10 quiz ordinari inclusi i 2 finali, 21 foto, 5 immagini, 4 disegni, 3 stime e 3 votazioni. Con **Sempre nuove** i quiz ordinari sostituiscono le curiosità già mostrate. Per riproporle scegli **Includi anche quelle già viste**.
+Gioco di Natale per tutta la famiglia. La TV mostra le domande, i giocatori rispondono dal telefono e il conduttore gestisce turni e punteggi dalla regia. La scaletta **Natale Olivari** propone 60 turni misti, circa 39 minuti di timer. La prima partita con memoria vuota comprende tutte le 16 curiosità, 8 quiz ordinari inclusi i 2 finali, 21 foto, 5 immagini, 4 disegni, 3 stime e 3 votazioni. Con **Sempre nuove** i quiz ordinari sostituiscono le curiosità già mostrate. Per riproporle scegli **Includi anche quelle già viste**.
 
 ## Avvio rapido
 
@@ -30,7 +30,7 @@ Tra due partite puoi usare **Azzera memoria**. Le classifiche, i file e le impos
 
 Il catalogo comprende 260 quiz e 44 domande numeriche. Per giocare su un solo argomento, scegli **Sfida a tema** nella scaletta e, in **Di cosa parliamo?**, premi **Nessuno** e seleziona il tema. Giocherete 13 quiz, 4 vero o falso e 3 domande finali. Puoi anche combinare più temi.
 
-**Curiosità di Natale** contiene le tre domande sui Saturnali, i rami sempreverdi e Newton. **Miti alla prova** include anche i misteri religiosi, l’astrologia, le bollicine e le fatture elettroniche, per un totale di 14 domande. La regia può scegliere i gruppi in **Di cosa parliamo? → Curiosità e miti**. La spiegazione e la firma compaiono solo alla soluzione. [Fonti e approfondimenti](licenze/Curiosita.md).
+**Curiosità di Natale** contiene le tre domande sui Saturnali, i rami sempreverdi e Newton. **Miti alla prova** include anche i misteri religiosi, l’astrologia, le bollicine, le fatture elettroniche, la gravità a bordo della ISS e l’euro digitale, per un totale di 16 domande. La regia può scegliere i gruppi in **Di cosa parliamo? → Curiosità e miti**. La spiegazione e la firma compaiono solo alla soluzione. [Fonti e approfondimenti](licenze/Curiosita.md).
 
 In **La scaletta → Immagini da indovinare** scegli **Foto + immagini** oppure **Solo foto**. La scaletta **Natale Olivari** sorteggia 21 foto e 5 immagini dalle categorie abilitate. A parità di precedenza alterna i familiari. Con **Solo ritratti** giochi tutte le 49 foto di famiglia. Il primo che si prenota risponde a voce e la regia convalida.
 
