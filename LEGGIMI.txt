@@ -1,13 +1,27 @@
 ﻿OLIVARI SHOW!    |    Il quizzone di famiglia
 ========================================
 
+MEMORIA DELLE PARTITE
+
+Dalla regia apri "Memoria delle partite". Le scelte si salvano sul PC.
+• Sempre nuove (iniziale) dà la precedenza ai contenuti mai mostrati.
+• Evita le ultime partite permette di scegliere da 1 a 100 partite.
+• Casuale libero ignora i precedenti e continua ad aggiornare i contatori.
+Se i contenuti selezionati finiscono si recuperano prima i meno recenti.
+Con "Chiedi prima" puoi confermare i recuperi o rivedere la scaletta.
+Tra le partite "Azzera memoria" conserva classifiche, punti e contenuti.
+I turni solo preparati nella scaletta e mai mostrati restano disponibili.
+Al primo aggiornamento si recuperano dall'ultima scaletta i turni
+documentati dai movimenti dei punti. Le vecchie classifiche restano.
+
 EDIZIONE DI FAMIGLIA
 
 "Natale Olivari" alterna giochi, foto e illustrazioni per circa mezz'ora.
 Prima del via apri "La scaletta" e cerca "Immagini da indovinare".
 
 • "Foto + immagini" è la scelta iniziale. La scaletta di Natale sorteggia
-  21 foto, una per nome, e 3 immagini di Occhio di falco fra le 56 disponibili.
+  21 foto e 3 immagini di Occhio di falco fra le 56 disponibili.
+  A parità di precedenza, le foto di famiglia ruotano per nome.
 • "Solo foto" lascia solo la famiglia per il riconoscimento.
 • "Famosi e animali" include 5 scienziati, 5 attori e attrici, 5 cantanti
   internazionali e 5 animali. Dopo la risposta appare una breve curiosità.

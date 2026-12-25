@@ -1,7 +1,8 @@
 'use strict'
 const { randomUUID } = require('node:crypto')
 const Occhio = require('./public/occhio')
-const { themes, quiz, words, numbers, icons, sayings, films, before, votes } = require('./contenuti')
+const { themes, words, icons } = require('./contenuti')
+const { picker, cardKey } = require('./memoria')
 const { applyLevel, settings: levelSettings } = require('./difficolta')
 const modes = {
   quiz: ['⚡', 'Chi la sa, la sa', 18, 'Tocca la risposta giusta. 100 punti e fino a 50 per la velocità.'],
@@ -159,7 +160,7 @@ const base = () => ({
   skin: 'natale',
   mistakes: {},
 })
-function build(config, custom, media) {
+function build(config, custom, media, ranks = new Map()) {
   const { plan, topics } = config
   check(
     Array.isArray(topics) && topics.length && topics.every((t) => themes.includes(t)),
@@ -177,80 +178,28 @@ function build(config, custom, media) {
       ),
     'Controlla le quantità nella scaletta',
   )
-  const deck = [],
-    bags = {},
-    priority = shuffle(custom)
-  function take(key, items) {
-    check(items.length, 'Per questa manche carica prima almeno un file')
-    if (!bags[key]?.length) {
-      bags[key] = shuffle(items)
-      if (key === 'photo') {
-        // Mostra prima una foto per persona. Le successive seguono lo stesso ordine.
-        const byName = new Map()
-        for (const photo of bags[key]) {
-          const name = photo.a.trim().toLocaleLowerCase('it')
-          if (!byName.has(name)) byName.set(name, [])
-          byName.get(name).push(photo)
-        }
-        const ordered = []
-        // Dai la stessa probabilità di aprire la manche anche a chi ha una sola foto.
-        const rotation = shuffle([...byName.values()])
-        while (ordered.length < items.length) {
-          for (const row of rotation) if (row.length) ordered.push(row.pop())
-        }
-        bags[key] = ordered.reverse()
-      }
-    }
-    return bags[key].pop()
-  }
+  const deck = []
+  const take = picker(custom, media, ranks, shuffle)
   const groups = config.groups ?? (plan === presets['Famosi e animali'] ? Object.keys(categories).slice(1) : ['icons'])
   check(Array.isArray(groups) && (!plan.mystery || groups.length) && groups.every((k) => typeof k === 'string' && Object.hasOwn(categories, k)), 'Seleziona una categoria di immagini')
   const requested = config.specials ?? (plan === presets['Miti alla prova'] ? facts.topics
     : plan === presets['Curiosità di Natale'] || config.sheldon ? ['Natale e tradizioni'] : [])
   check(Array.isArray(requested) && requested.every((t) => facts.topics.includes(t)), 'Selezione curiosità non valida')
   const selected = facts.topics.filter((t) => requested.includes(t))
-  const rotation = []
-  for (let i = 0; ; i++) {
-    const active = selected.filter((t) => facts.rows[t].length > i)
-    if (!active.length) break
-    rotation.push(...shuffle(active))
-  }
+  const available = selected.reduce((n, topic) => n + facts.rows[topic].length, 0)
   const eligible = (plan.quiz || 0) + (plan.tf || 0) + (plan.final || 0)
-  const specialCount = Math.min(eligible, rotation.length)
+  const specialCount = Math.min(eligible, available)
   const slots = new Set(Array.from({ length: specialCount }, (_, i) =>
     Math.floor(((i + 0.5) * eligible) / specialCount)))
   let questionIndex = 0
-  const pool = Object.keys(quiz).flatMap((t) => quiz[t].map((line) => ({ topic: t, row: line.split('|') })))
-  let recognition = []
-  function nextPicture() {
-    if (!recognition.length) {
-      // Un giro per categoria prima di ripescare, poi esaurisci le categorie più grandi.
-      const queues = [...new Set(groups)].map((key) => shuffle(key === 'icons'
-        ? icons.map(([pic, a]) => ({ q: 'Che cos’è?', pic, a }))
-        : portraits.filter((x) => x.group === key).map(({ file, group, a }) => ({
-            file, a, topic: categories[group], q: group === 'animals' ? 'Che animale è?' : 'Chi è nella foto?',
-          }))))
-      while (queues.some((q) => q.length)) {
-        for (const q of shuffle(queues)) if (q.length) recognition.push(q.pop())
-      }
-    }
-    return recognition.shift()
-  }
   function make(k) {
     const isQuiz = ['quiz', 'tf', 'final'].includes(k)
     const special = isQuiz && slots.has(questionIndex++)
-    let topic = special ? rotation.shift()
-      : take(performers.includes(k) ? 'actorTopics' : isQuiz ? 'themes' : k + 'Topics', topics)
-    if (['quiz', 'final', 'tf', 'vintage'].includes(k)) {
-      if (k === 'vintage') topic = 'Nostalgia'
-      const index = priority.findIndex((x) => x.topic === topic)
-      const card =
-        index < 0
-          ? take(
-              'quiz' + topic,
-              pool.filter((x) => x.topic === topic),
-            )
-          : priority.splice(index, 1)[0]
+    if (isQuiz || k === 'vintage') {
+      const vintage = k === 'vintage'
+      const card = take('quiz', vintage ? ['Nostalgia'] : special ? selected : topics,
+        vintage ? 'vintage' : special ? 'special' : 'quiz').value
+      const { topic } = card
       let [q, a, ...rest] = card.row
       if (k === 'tf') {
         const proposed = pick([a, pick(rest)])
@@ -259,14 +208,15 @@ function build(config, custom, media) {
           options: ['Vero', 'Falso'],
           a: proposed === a ? 'Vero' : 'Falso',
           note: a,
-          custom: index >= 0,
+          custom: !!card.custom,
           topic,
         }
       }
-      return { q, a, options: shuffle([a, ...rest]), topic, custom: index >= 0 }
+      return { q, a, options: shuffle([a, ...rest]), topic, custom: !!card.custom }
     }
     if (performers.includes(k)) {
-      let [a, ...ban] = take('act' + topic, words[topic].split('|')).split(',')
+      const { group: topic, value } = take('word', topics)
+      const [a, ...ban] = value.split(',')
       return {
         topic,
         q: { draw: 'Indovina il disegno', mime: 'Indovina il mimo', taboo: 'Indovina la parola' }[k],
@@ -275,27 +225,21 @@ function build(config, custom, media) {
       }
     }
     if (k === 'number') {
-      const [t, q, n] = take(
-        k,
-        numbers.filter((s) => topics.includes(s.split('|')[0])),
-      ).split('|')
+      const [t, q, n] = take(k, topics).value.split('|')
       return { topic: t, q, a: +n }
     }
-    if (k === 'vote') return { q: take(k, votes), a: '' }
-    if (k === 'mystery') return nextPicture()
+    if (k === 'vote') return { q: take(k).value, a: '' }
+    if (k === 'mystery') return take('image', groups).value
     if (['photo', 'song'].includes(k)) {
-      const { id, a } = take(
-        k,
-        media.filter((m) => m.kind === k),
-      )
+      const { id, a } = take(k).value
       return { q: k === 'photo' ? 'Chi è nella foto?' : 'Come si chiama il brano?', file: id, a }
     }
     if (k === 'film') {
-      const [pic, a] = take(k, films).split('|')
+      const [pic, a] = take(k).value.split('|')
       return { q: 'Che film è?', pic, a }
     }
     if (k === 'before') {
-      const [a, b] = take(k, before).split('|')
+      const [a, b] = take(k).value.split('|')
       return { q: 'Quale evento è avvenuto prima?', options: shuffle([a, b]), a }
     }
     if (k === 'memory') {
@@ -321,7 +265,7 @@ function build(config, custom, media) {
         options: shuffle([set[j][1], ...set.slice(9).map((x) => x[1])]),
       }
     }
-    let a = take('sayings', sayings)
+    const a = take('saying').value
     return {
       a,
       q:
@@ -632,7 +576,7 @@ function toggle(g) {
   else g.left = remaining(g)
   g.paused = !g.paused
 }
-function command(g, op, data, online) {
+function command(g, op, data, online, ranks = new Map()) {
   const p = g.phase,
     c = g.card
   switch (op) {
@@ -698,11 +642,16 @@ function command(g, op, data, online) {
       check(a.length, 'Serve un altro concorrente connesso')
       // Cambia anche la parola dopo averla svelata al primo artista.
       if (['prepare', 'live'].includes(p)) {
-        const [word, ...ban] = pick(words[c.topic].split('|').filter((x) => x.split(',')[0] !== c.a)).split(
-          ',',
-        )
+        const planned = new Set(g.deck.slice(g.i + 1).filter((x) => performers.includes(x.k)).map(cardKey))
+        const choices = shuffle(words[c.topic].split('|').filter((x) => x.split(',')[0] !== c.a))
+        const cost = (line) => {
+          const id = cardKey({ k: c.k, a: line.split(',')[0] })
+          return (planned.has(id) ? 1e12 : 0) + (ranks.get(id) || 0)
+        }
+        const [word, ...ban] = choices.sort((x, y) => cost(x) - cost(y))[0].split(',')
         c.a = word
         c.ban = ban
+        g.deck[g.i] = c
         g.blocked = []
       }
       chooseActor(g, a)

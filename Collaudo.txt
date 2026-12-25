@@ -6,6 +6,13 @@ automatica. TV da 1366 × 768, telefoni simulati da 390 × 844 e
 360 × 740, regia desktop e mobile.
 
 Controlli sul gioco
+
+Memoria delle partite (node test-memoria.cjs)
+Verificati rotazione dei 49 ritratti, priorità degli inediti,
+finestra delle ultime partite, varianti di difficoltà, contenuti
+personali, recupero storico, preferenze e azzeramento.
+Regia Chrome su PC e telefono simulato. Controllati anche annullamento
+e conferma dei recuperi, rivincita, azzeramento e albo d’oro.
 • Lavagna verificata in Chrome con telefono simulato in modalità scura,
   sfondo CSS forzato al nero e colori di sistema forzati. Verificati tocco,
   gomma, annullamento, pulizia, ricarica e nuovo turno. Controllati anche

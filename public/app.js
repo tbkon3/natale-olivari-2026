@@ -354,6 +354,7 @@ socket.on('state', (state) => {
     last.skin === S.skin &&
     JSON.stringify(last.rules) === JSON.stringify(S.rules) &&
     last.url === S.url &&
+    JSON.stringify(last.recall) === JSON.stringify(S.recall) &&
     last.media.length === S.media.length &&
     last.custom.length === S.custom.length
   ) {
@@ -859,7 +860,7 @@ function pictureControls() {
     <div class="modeList">${quantity('photo', 'Foto di famiglia', count)}${both ? quantity('mystery', 'Occhio di falco', available) : ''}</div>
     ${both ? `<div class="row wrap sources">${meta.groups.map(({id, label, count}) =>
       button('group', (config.groups.includes(id) ? '✓ ' : '') + esc(label) + ' · ' + count, 'small ' + (config.groups.includes(id) ? 'selected' : ''), id)).join('')}</div>
-      <small>${plan.mystery > available ? 'Le immagini si ripeteranno dopo il primo giro.' : 'Una per categoria a rotazione. Con i nuovi soggetti compare una curiosità alla soluzione.'}</small>` : ''}
+      <small>${plan.mystery > available ? 'Le immagini si ripeteranno dopo il primo giro.' : 'Le categorie si alternano tra le immagini disponibili. Alla soluzione scopri una curiosità.'}</small>` : ''}
     <small>${(plan.photo || 0) + (plan.mystery || 0)} turni · Ordine casuale a ogni partita.${!count ? ' Carica le foto in Contenuti.' : plan.photo > count ? ' Le foto si ripeteranno dopo il primo giro.' : ''}</small></section>`
 }
 function specialCount() {
@@ -975,11 +976,62 @@ function extras() {
  <p>Le foto vengono ridotte. MP3 fino a 8 MB. I file restano nel database del gioco.</p>
  ${S.media.map((x) => `<div class="row person">${icon(mode(x.kind)[0])}<div class="grow">${esc(x.a)}</div>${button('delete', 'Elimina', 'little', x.id)}</div>`).join('')}</div></div>`
 }
+const recallLabels = { fresh: 'Sempre nuove', recent: 'Evita le ultime partite', free: 'Casuale libero' }
+function recallTitle(m) {
+  return m.mode === 'recent' ? (m.last === 1 ? 'Evita l’ultima partita' : 'Evita le ultime ' + m.last + ' partite') : recallLabels[m.mode]
+}
+function recallPanel() {
+  const m = S.recall
+  const idle = ['lobby', 'end'].includes(S.phase)
+  const choices = {
+    fresh: 'Prima tutto ciò che non è mai uscito, poi ciò che manca da più tempo.',
+    recent: 'Escludi i contenuti delle ultime partite. Quelli più vecchi tornano in gioco.',
+    free: 'Sorteggia senza vincoli tra partite. La memoria continua ad aggiornarsi.',
+  }
+  const stats = (rows) => `<div class="recallRows">
+    <div><small>Contenuti</small><small>Inediti</small><small>Disponibili</small></div>
+    ${rows.map(([label, c]) => `<div><span>${esc(label)}<i><b style="width:${100 * c.fresh / (c.total || 1)}%"></b></i></span>
+      <strong>${c.fresh} / ${c.total}</strong><strong>${c.ready}</strong></div>`).join('')}</div>`
+  return `<div class="grid recallPanel"><div>
+    <div class="card"><h2>Memoria delle partite</h2>
+    <p>${idle ? 'Le scelte si salvano subito, anche per le rivincite.' : 'Le modifiche valgono dalla prossima partita.'}</p>
+    ${Object.entries(choices).map(([id, hint]) =>
+      `<button type="button" class="recallChoice small full ${id === m.mode ? 'selected' : ''}" aria-pressed="${id === m.mode}" data-op="recallMode" data-v="${id}"><b>${id === m.mode ? '✓ ' : ''}${recallLabels[id]}</b><span>${hint}</span></button>
+       ${id === 'recent' && m.mode === id ? `<label class="recallLast">Quante partite evitare?
+       <select id="recallLast">${Array.from({ length: 100 }, (_, i) => `<option value="${i+1}" ${i+1 === m.last ? 'selected' : ''}>${i+1}</option>`).join('')}</select></label>` : ''}`).join('')}
+    ${m.mode === 'free' ? '' : `<h3>Se non bastano</h3>
+      <div class="row wrap">${button('recallConfirm','Recupera in automatico','small ' + (!m.confirm ? 'selected' : ''),'0')}
+      ${button('recallConfirm','Chiedi prima','small ' + (m.confirm ? 'selected' : ''),'1')}</div>
+      <p>${m.confirm ? 'Prima del via vedrai quanti turni richiedono un recupero. Potrai tornare alla scaletta.' : 'Se un tema o una categoria si esaurisce, il gioco recupera i contenuti meno recenti.'}</p>`}
+    </div>
+    <div class="card"><h3>Riparti da zero</h3>
+    <p>Rendi di nuovo inediti tutti i contenuti. Punti, foto, preferenze e albo d’oro restano al loro posto.</p>
+    ${idle ? button('clearRecall','Azzera memoria','small full') : '<strong>Puoi azzerare la memoria tra due partite.</strong>'}</div>
+    </div><div><div class="card"><h2>Quanto resta da giocare?</h2>
+    <strong>${m.games === 1 ? '1 partita in memoria' : m.games + ' partite in memoria'}</strong>
+    <p>Gli inediti sono i contenuti mai mostrati dall’ultimo azzeramento. I disponibili includono tutto ciò che puoi usare senza recuperi con la modalità scelta.</p>
+    ${stats(m.summary)}
+    <p>Contiamo solo i turni mostrati, anche senza risposte. Le griglie di memoria sono sempre casuali.</p>
+    </div><div class="card"><h3>Quiz per tema</h3>${stats(m.topics)}<h3>Immagini per categoria</h3>${stats(m.pictures)}</div></div></div>`
+}
+function setRecall(update) {
+  const { mode, last, confirm } = S.recall
+  cmd('recall', { mode, last, confirm, ...update })
+}
+stage.addEventListener('change', (e) => {
+  if (e.target.id === 'recallLast') setRecall({ last: Number(e.target.value) })
+})
+socket.on('repeatNeeded', (count) => {
+  if (!admin || !S.admin || S.phase !== 'lobby') return
+  const text = count === 1 ? 'Per questa scaletta serve 1 contenuto già visto.' : 'Per questa scaletta servono ' + count + ' recuperi.'
+  if (confirm(text + ' Vuoi procedere? Con Annulla puoi modificare la scaletta.'))
+    cmd('start', { ...config, allowRepeat: true })
+})
 function studio() {
   if (!S.admin)
     return `${mini()}<div class="login center">${cow}<form class="card" id="login"><h1>La regia</h1><p>Digita il PIN di 6 cifre che vedi nella finestra di avvio sul PC.</p><input type="password" id="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="PIN regia" required><button class="gold full">Entra →</button></form><a href="/tv" target="_blank" rel="noopener">Apri la TV ↗</a></div>`
   return `<div class="top">${brand}<a href="/tv" target="_blank" rel="noopener">Apri TV ↗</a></div>
- <div class="studioTools">${button('skinMenu', icon(Occhio.themes[S.skin][2]) + ' Tema · ' + Occhio.themes[S.skin][0], 'glass')}${button('costMenu', icon('🔎') + ' Errori e rilanci', 'glass')}</div>
+ <div class="studioTools">${button('skinMenu', icon(Occhio.themes[S.skin][2]) + ' Tema · ' + Occhio.themes[S.skin][0], 'glass')}${button('costMenu', icon('🔎') + ' Errori e rilanci', 'glass')}${S.recall ? button('tab','Memoria delle partite <span>· ' + recallTitle(S.recall) + '</span>', 'glass recallLink' + (tab === 'recall' ? ' selected' : ''), 'recall') : ''}</div>
  <nav>${[
    ['show', 'Regia'],
    ['scores', 'Punti'],
@@ -988,7 +1040,7 @@ function studio() {
  ]
    .map(([v, l]) => button('tab', l, tab === v ? 'selected' : '', v))
    .join('')}</nav>
- ${tab === 'show' ? controls() : tab === 'scores' ? scorePanel() : tab === 'extras' ? extras() : `<div class="card"><h2>Ultime partite</h2>${S.history.map((h) => `<h3>${esc(h.day)}</h3>${h.result.map((p) => `<div class="row person">${avatar(p)} ${esc(p.name)} <b>${p.score} pt</b></div>`).join('')}`).join('') || 'Qui finiranno le imprese di famiglia.'}</div>`}`
+ ${tab === 'recall' && S.recall ? recallPanel() : tab === 'show' ? controls() : tab === 'scores' ? scorePanel() : tab === 'extras' ? extras() : `<div class="card"><h2>Ultime partite</h2>${S.history.map((h) => `<h3>${esc(h.day)}</h3>${h.result.map((p) => `<div class="row person">${avatar(p)} ${esc(p.name)} <b>${p.score} pt</b></div>`).join('')}`).join('') || 'Qui finiranno le imprese di famiglia.'}</div>`}`
 }
 function render(changed = false) {
   const active = document.activeElement?.id,
@@ -1326,6 +1378,14 @@ stage.addEventListener('click', (e) => {
       cache = {}
       window.scrollTo(0, 0)
       break
+    case 'recallMode':
+      return setRecall({ mode: v })
+    case 'recallConfirm':
+      return setRecall({ confirm: !!n })
+    case 'clearRecall':
+      if (confirm('Azzerare la memoria di tutte le partite? Le classifiche restano salvate.'))
+        cmd('clearRecall', true, () => notify('Memoria azzerata. Albo d’oro conservato.'))
+      return
     case 'preset':
       choosePreset(n)
       break

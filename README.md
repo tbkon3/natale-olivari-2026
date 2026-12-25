@@ -12,13 +12,27 @@ Gioco di Natale per tutta la famiglia. La TV mostra le domande, i giocatori risp
 
 Se il browser della TV resta fermo all’avvio, prova il percorso `/tv-base`. Questa versione è più leggera e senza audio.
 
+## Memoria delle partite
+
+Apri **Memoria delle partite** in alto nella regia. Le preferenze si salvano sul PC e valgono dalla prossima partita, anche dopo un riavvio.
+
+- **Sempre nuove** è la scelta iniziale. Il gioco dà precedenza ai contenuti mai mostrati nei gruppi selezionati. Quando finiscono, riparte da quelli visti meno di recente.
+- **Evita le ultime partite** esclude i contenuti di un numero di partite a scelta, da 1 a 100. Contano anche le partite interrotte dopo aver mostrato un contenuto.
+- **Casuale libero** continua a registrare quello che esce e ignora i vincoli delle partite precedenti.
+
+Il recupero è automatico. Se attivi **Chiedi prima**, la regia avvisa prima del via quando la scaletta richiede ripetizioni. Puoi confermare oppure cambiare la selezione. **Inediti** indica quanti contenuti risultano mai mostrati sul totale. **Disponibili** indica quanti ne puoi usare senza recuperi nella modalità scelta.
+
+La memoria registra i turni effettivamente mostrati, anche senza punti. Le domande restano le stesse attraverso quiz, vero o falso, finale e cambi di difficoltà. Le griglie casuali di memoria sono escluse. Al primo aggiornamento vengono recuperati i turni documentati dai punti nell’ultima scaletta ancora salvata. Lo storico precedente conserva le classifiche, senza l’elenco dei contenuti.
+
+Tra due partite puoi usare **Azzera memoria**. Le classifiche, i file e le impostazioni restano salvati in `dati/muu.sqlite`.
+
 ## Foto e giochi
 
 Il catalogo comprende 260 quiz e 44 domande numeriche. Per giocare su un solo argomento, scegli **Sfida a tema** nella scaletta e, in **Di cosa parliamo?**, premi **Nessuno** e seleziona il tema. Giocherete 13 quiz, 4 vero o falso e 3 domande finali. Puoi anche combinare più temi.
 
 **Curiosità di Natale** contiene le tre domande sui Saturnali, i rami sempreverdi e Newton. **Miti alla prova** include anche i misteri religiosi, l’astrologia e le bollicine, per un totale di 13 domande. La regia può scegliere i gruppi in **Di cosa parliamo? → Curiosità e miti**. La spiegazione e la firma compaiono solo alla soluzione. [Fonti e approfondimenti](licenze/Curiosita.md).
 
-In **La scaletta → Immagini da indovinare** scegli **Foto + immagini** oppure **Solo foto**. La scaletta **Natale Olivari** sorteggia una foto per ciascuno dei 21 nomi e 3 immagini dalle categorie abilitate. Con **Solo ritratti** giochi tutte le 49 foto di famiglia. Il primo che si prenota risponde a voce e la regia convalida.
+In **La scaletta → Immagini da indovinare** scegli **Foto + immagini** oppure **Solo foto**. La scaletta **Natale Olivari** sorteggia 21 foto e 3 immagini dalle categorie abilitate. A parità di precedenza alterna i familiari. Con **Solo ritratti** giochi tutte le 49 foto di famiglia. Il primo che si prenota risponde a voce e la regia convalida.
 
 La scaletta **Famosi e animali** include 20 fotografie e ritratti, con una curiosità alla soluzione. Puoi scegliere le categorie e aggiungere anche le 36 illustrazioni. Le immagini sono incluse nel gioco e funzionano offline. Vedi [autori e licenze](licenze/Riconoscimento.md).
 

@@ -6,6 +6,7 @@ const Occhio = require('./public/occhio')
 const { icons } = require('./contenuti')
 const { byFile, categories, portraits } = require('./riconoscimento')
 const facts = require('./curiosita')
+const { openMemory } = require('./memoria')
 const { applyLevel, settings: levelSettings } = require('./difficolta')
 const {
   retry,
@@ -71,12 +72,14 @@ const custom = () =>
     .all()
     .map((x) => ({ ...x, row: JSON.parse(x.row) }))
 const media = () => db.prepare('SELECT id,kind,a FROM media').all()
+const recall = openMemory(db, g)
 const history = () =>
   db
     .prepare('SELECT id,day,result FROM history ORDER BY rowid DESC LIMIT 20')
     .all()
     .map((x) => ({ ...x, result: JSON.parse(x.result) }))
 function save() {
+  recall.observe(g)
   g.saved = Date.now()
   saveStmt.run(JSON.stringify(g))
   if (g.phase === 'end')
@@ -278,7 +281,8 @@ function view(s, players) {
     outcome: phase === 'result' ? (hidden ? { a: g.outcome.a, rows: [] } : g.outcome) : undefined,
     awards: phase === 'end' ? prizes() : undefined,
   }
-  if (admin)
+  if (admin) {
+    const files = media(), questions = custom()
     Object.assign(x, {
       difficulty: levelSettings(g),
       queue: g.deck.slice(g.i + 1, g.i + 5).map((x) => x.k),
@@ -286,10 +290,12 @@ function view(s, players) {
       urls,
       log: g.log.slice(-10).reverse(),
       history: history(),
-      media: media(),
-      custom: custom(),
+      media: files,
+      custom: questions,
+      recall: recall.stats(questions, files),
       next: g.deck[g.i + 1]?.k,
     })
+  }
   return x
 }
 function send(s, players = rank()) {
@@ -335,10 +341,24 @@ function manage(s, op, d) {
     g.players = group
     return
   }
+  if (op === 'recall' || op === 'clearRecall') {
+    if (op === 'recall') recall.set(d)
+    else {
+      check(['lobby', 'end'].includes(g.phase) && d === true, 'Azzera la memoria tra due partite')
+      recall.reset()
+    }
+    return
+  }
   if (op === 'start') {
     check(g.phase === 'lobby' && g.players.length, 'Fai entrare almeno un giocatore')
     check([0.75, 1, 1.35, 1.7].includes(d.scale))
-    g.deck = build(d, custom(), media())
+    const deck = build(d, custom(), media(), recall.ranks())
+    const repeat = recall.duplicates(deck)
+    if (repeat && d.allowRepeat !== true) {
+      s.emit('repeatNeeded', repeat)
+      return
+    }
+    g.deck = deck
     setDrawingTime(g, d.drawSeconds ?? Math.round(modes.draw[2] * d.scale))
     if (d.mixed) mix(g, true)
     applyLevel(g, d.level ?? 15, d.progressive ?? false)
@@ -383,7 +403,7 @@ function manage(s, op, d) {
     io.emit('sound', d)
     return
   }
-  command(g, op, d, online())
+  command(g, op, d, online(), op === 'change' ? recall.ranks() : undefined)
   if (op === 'change') io.emit('lines', [])
 }
 // Raggruppa i tocchi per 50 ms senza scartarli né salvare le reazioni su SQLite.
@@ -464,6 +484,7 @@ io.on('connection', (s) => {
         } else {
           check(s.data.admin, 'Accesso riservato alla regia')
           manage(s, op, d)
+          if (['custom', 'media', 'delete'].includes(op)) recall.invalidate()
         }
       }
       commit()

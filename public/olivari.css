@@ -362,6 +362,51 @@
 .studioTools .icon {
   margin-right: 0.45em;
 }
+.studioTools .recallLink {
+  grid-column: 1 / -1;
+  font-size: 1.02em;
+  padding: .6em .4em;
+}
+.recallLink span { color: #ffe790; }
+.recallChoice { text-align: left; }
+.recallChoice span {
+  display: block;
+  font: 520 .94em/1.3 Text, sans-serif;
+  margin-top: .26em;
+}
+.recallChoice b { font-size: 1.12em; }
+.recallLast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75em;
+  margin: .55em 0;
+  font-weight: 750;
+}
+.recallLast select { width: 5.2em; }
+.recallPanel .card p { font-size: .94em; line-height: 1.32; }
+.recallPanel .card h3:not(:first-child) { margin-top: 1.2em; }
+.recallRows > div {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 4.9em 5.3em;
+  align-items: center;
+  gap: .3em;
+  padding: .62em 0;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(14px, 1.55vw, 16px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.recallRows > div > :not(:first-child) { text-align: right; }
+.recallRows i, .recallRows b {
+  display: block;
+  height: 5px;
+  border-radius: 6px;
+  background: #e5dfd5;
+}
+.recallRows i { margin-top: .35em; }
+.recallRows b { background: #00846a; }
+.recallRows strong:last-child { color: #00644f; }
 #studioSettings {
   position: fixed;
   max-height: 92dvh;
