@@ -7,8 +7,13 @@ EDIZIONE DI FAMIGLIA
 Prima del via apri "La scaletta" e cerca "Immagini da indovinare".
 
 • "Foto + immagini" è la scelta iniziale. La scaletta di Natale sorteggia
-  21 foto, una per nome, e 3 illustrazioni fra le 36 disponibili.
-• "Solo foto" toglie le illustrazioni e lascia invariati gli altri giochi.
+  21 foto, una per nome, e 3 immagini di Occhio di falco fra le 56 disponibili.
+• "Solo foto" lascia solo la famiglia per il riconoscimento.
+• "Famosi e animali" include 5 scienziati, 5 attori e attrici, 5 cantanti
+  internazionali e 5 animali. Dopo la risposta appare una breve curiosità.
+  Con i pulsanti delle categorie puoi scegliere quali gruppi includere.
+  Per aggiungere le vecchie immagini seleziona anche Illustrazioni.
+  Una volta esaurita la selezione, se hai richiesto più turni, ricomincia.
 • Con + e − puoi regolare le quantità. L'ordine cambia a ogni partita,
   anche quando gli altri giochi sono divisi in manche.
 • Per giocare tutte le 49 foto scegli la scaletta "Solo ritratti".
@@ -85,7 +90,10 @@ a parte, se vuoi. Ogni modalità ha le regole sulla TV.
 In scaletta usa + e − per il numero di turni e ↑ per spostare una
 manche. Con 0 la togli. Puoi scegliere uno o più temi. La prima manche
 della scaletta standard copre tutti i 13 temi con una domanda a testa.
-Il catalogo offre 20 quiz per tema, 260 in tutto, e 44 domande numeriche.
+Il catalogo offre 260 quiz sui 13 temi, 15 speciali e 44 domande numeriche.
+"Natale con Sheldon" propone 10 quiz, 3 vero o falso e 2 finali.
+Puoi usare le stesse domande in altre scalette attivando Speciale Sheldon
+in "Di cosa parliamo?". I temi normali restano attivi per gli altri giochi.
 Per giocare solo con domande scegli "Sfida a tema" nella scaletta.
 In "Di cosa parliamo?" premi Nessuno e poi il tema che preferisci.
 Puoi anche selezionarne diversi. La sfida include 13 quiz, 4 vero

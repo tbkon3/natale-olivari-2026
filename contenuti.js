@@ -120,8 +120,10 @@ const quiz = {
     'Il gettone telefonico finiva dentro…|Un telefono pubblico|Un fax|Un cercapersone|La lavatrice della nonna',
   ],
 }
+const themes = Object.keys(quiz)
+quiz['Sheldon Cooper'] = []
 const extraAlternatives = {}
-for (const [topic, rows] of Object.entries(require('./quiz-extra'))) {
+for (const [topic, rows] of Object.entries({ ...require('./quiz-extra'), 'Sheldon Cooper': require('./sheldon') })) {
   extraAlternatives[topic] = []
   for (const row of rows) {
     const fields = row.split('|')
@@ -259,4 +261,4 @@ const before = [
   'La pubblicazione dei Promessi sposi|L’unità d’Italia',
   'L’invenzione della stampa di Gutenberg|La scoperta dell’America da parte di Colombo',
 ]
-module.exports = { quiz, extraAlternatives, numbers, extraNumbers, words, votes, icons, films, sayings, before }
+module.exports = { themes, quiz, extraAlternatives, numbers, extraNumbers, words, votes, icons, films, sayings, before }

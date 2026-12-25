@@ -123,7 +123,7 @@ const alternatives = {
     'Un distributore di schede|Un centralino digitale|Una radio a gettoni',
   ],
 }
-for (const [topic, rows] of Object.entries(extraAlternatives)) alternatives[topic].push(...rows)
+for (const [topic, rows] of Object.entries(extraAlternatives)) (alternatives[topic] ??= []).push(...rows)
 // Sostituzioni per le carte il cui testo suggerisce già la risposta.
 const harder = {
   'Melegnano:6': 'Quante lettere diverse ci sono in MELEGNANO?|7|6|8|9',

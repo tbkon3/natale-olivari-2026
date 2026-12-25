@@ -20,6 +20,49 @@
 .phone .mystery.familyPhoto img {
   height: min(75vw, 31vh);
 }
+.revealBio {
+  margin: 1.5vh auto;
+}
+.revealBio strong {
+  color: var(--gold);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.revealBio p {
+  margin: .45em 0;
+  line-height: 1.3;
+  color: white;
+}
+.tv .revealBio {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  width: min(84vw, 144vh);
+  gap: 5vh;
+}
+.tv .result .revealBio .mystery.familyPhoto {
+  flex: none;
+  width: 43vh;
+  height: 43vh;
+}
+.tv .result .revealBio .mystery.familyPhoto img {
+  height: 43vh;
+}
+.tv .result .revealBio h1 {
+  font-size: 6.4vh;
+}
+.tv .revealBio p {
+  font-size: 3.9vh;
+}
+.phone .result .revealBio h1 {
+  font-size: 1.9em;
+  margin: .15em 0;
+}
+.phone .revealBio .mystery.familyPhoto {
+  margin-bottom: .6em;
+}
+.sources { margin: .5em 0; }
 #studioSettings:not([open]) {
   display: none;
 }

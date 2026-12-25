@@ -505,6 +505,7 @@ function fogScreen() {
       ? 'Puoi riprovare o fare il tifo.'
       : 'Premi e rispondi a voce!'
   return `<div class="fogGame ${attempts ? 'again' : ''}">
+    ${C.topic ? '<div class="eyebrow">' + esc(C.topic) + '</div>' : ''}
     ${tv ? '<h1 class="question">' + esc(C.q) + '</h1>' : ''}
     ${clue()}${fogAmounts()}
     ${
@@ -715,8 +716,8 @@ function result() {
         ? 'Indovinato! Saldo ' + plus(mine.delta) + ' pt'
         : nameOf(o.winner) + ' ha indovinato!'
   return `<div class="result center"><div class="eyebrow">${headline}</div>
- ${['mystery', 'photo'].includes(k) ? clue() : ''}
- <h1>${esc(o.a)}${o.note ? ' · ' + esc(o.note) : ''}</h1>
+ ${C.fact ? `<div class="revealBio">${clue()}<div><strong>${esc(C.tag)}</strong><h1>${esc(o.a)}</h1><p>${esc(C.fact)}</p></div></div>`
+    : `${['mystery', 'photo'].includes(k) ? clue() : ''}<h1>${esc(o.a)}${o.note ? ' · ' + esc(o.note) : ''}</h1>`}
  ${k === 'final' ? '<p>Il punteggio si scopre sul podio.</p>' : ''}
  ${tv && ['quiz', 'number', 'tf', 'before', 'vintage', 'vote', 'memory', 'film'].includes(k) ? '<p class="banter">' + banter[S.i % banter.length] + '</p>' : ''}
  ${k === 'draw' ? pad() : ''}
@@ -806,8 +807,17 @@ function selectPictures(choice) {
 }
 function choosePreset(index) {
   const plan = (config.plan = { ...Object.values(meta.presets)[index] })
+  const preset = Object.keys(meta.presets)[index]
+  config.sheldon = preset === 'Natale con Sheldon'
+  if (!config.topics.length) config.topics = [...meta.themes]
+  config.groups = meta.groups.map((g) => g.id)
+  config.pictures = 'both'
   const count = S.media.filter((x) => x.kind === 'photo').length
   config.savedObjects = 3
+  if (preset === 'Famosi e animali') {
+    config.groups = config.groups.filter((id) => id !== 'icons')
+    return
+  }
   if (plan.photo && !plan.mystery) config.pictures = 'photos'
   if (!count) {
     if (plan.mystery) delete plan.photo
@@ -831,6 +841,7 @@ function pictureControls() {
   const { plan, pictures } = config
   const count = S.media.filter((x) => x.kind === 'photo').length
   const both = pictures === 'both'
+  const available = meta.groups.filter((g) => config.groups.includes(g.id)).reduce((n, g) => n + g.count, 0)
   const choice = (v, label) =>
     `<button type="button" class="small ${pictures === v ? 'selected' : ''}" data-op="pictures" data-v="${v}" aria-pressed="${pictures === v}">${pictures === v ? '✓ ' : ''}${label}</button>`
   const quantity = (
@@ -841,7 +852,10 @@ function pictureControls() {
     ${button('less', '−', 'little', k)}<b>${plan[k] || 0}</b>${button('more', '+', 'little', k)}</div>`
   return `<section class="picturePicker"><h3>Immagini da indovinare</h3>
     <div class="pictureChoices">${choice('both', 'Foto + immagini')}${choice('photos', 'Solo foto')}</div>
-    <div class="modeList">${quantity('photo', 'Foto di famiglia', count)}${both ? quantity('mystery', 'Illustrazioni', meta.illustrationCount) : ''}</div>
+    <div class="modeList">${quantity('photo', 'Foto di famiglia', count)}${both ? quantity('mystery', 'Occhio di falco', available) : ''}</div>
+    ${both ? `<div class="row wrap sources">${meta.groups.map(({id, label, count}) =>
+      button('group', (config.groups.includes(id) ? '✓ ' : '') + esc(label) + ' · ' + count, 'small ' + (config.groups.includes(id) ? 'selected' : ''), id)).join('')}</div>
+      <small>${plan.mystery > available ? 'Le immagini si ripeteranno dopo il primo giro.' : 'Una per categoria a rotazione. Con i nuovi soggetti compare una curiosità alla soluzione.'}</small>` : ''}
     <small>${(plan.photo || 0) + (plan.mystery || 0)} turni · Ordine casuale a ogni partita.${!count ? ' Carica le foto in Contenuti.' : plan.photo > count ? ' Le foto si ripeteranno dopo il primo giro.' : ''}</small></section>`
 }
 function settings() {
@@ -875,6 +889,8 @@ function settings() {
  </div></div><div>
  ${difficultyControls(true)}${mixControls(true)}${drawingControls(true)}
  <div class="card"><h2>Di cosa parliamo?</h2><p>Temi per quiz, disegni, stime, mimo, parole vietate, vero o falso e finale.</p>
+ ${button('sheldon', (config.sheldon ? '✓ ' : '') + 'Speciale Sheldon · 15 domande', 'small ' + (config.sheldon ? 'selected' : ''))}
+ ${config.sheldon ? '<p>Sheldon sostituisce i temi di quiz, vero o falso e finale. Gli altri giochi seguono i temi qui sotto.</p>' : ''}
  <p>20 quiz per tema. Per una <strong>Sfida a tema</strong> su un solo argomento, premi Nessuno e poi scegli il tuo preferito.</p>
  <div class="row wrap">${meta.themes.map((t) => button('theme', (topics.includes(t) ? '✓ ' : '') + esc(t), 'small ' + (topics.includes(t) ? 'selected' : ''), t)).join('')}</div>
  <div class="row">${button('all', 'Tutti', 'little')}${button('none', 'Nessuno', 'little')}</div></div>
@@ -909,6 +925,7 @@ function controls() {
  ${topicBanner()}
  <h2>${esc(C.q)}</h2>
  ${C.k !== 'vote' ? `<div class="solution">Soluzione · ${esc(C.a)} ${C.ban && C.k === 'taboo' ? ' / Evita ' + C.ban.map(esc).join(', ') : ''}</div>` : ''}
+ ${C.fact ? '<p>' + esc(C.fact) + '</p>' : ''}
  ${p === 'live' && C.k === 'draw' && !S.buzz ? pad() + '<p>Chi indovina preme LO SO! e risponde a voce. Qui compariranno i pulsanti per assegnare i punti.</p>' : ''}
  ${p === 'live' && S.fog ? fogAmounts() : ''}
  ${S.offer?.fee ? '<p>Nuovo tentativo già addebitato · −' + S.offer.fee + ' pt</p>' : ''}
@@ -1303,9 +1320,21 @@ stage.addEventListener('click', (e) => {
     case 'pictures':
       selectPictures(v)
       break
+    case 'sheldon':
+      config.sheldon = !config.sheldon
+      break
+    case 'group': {
+      if (config.groups.includes(v) && config.groups.length === 1) return notify('Tieni almeno una categoria o scegli Solo foto.')
+      const total = () => meta.groups.reduce((n, g) => n + (config.groups.includes(g.id) ? g.count : 0), 0)
+      const full = plan.mystery === total()
+      config.groups = config.groups.includes(v) ? config.groups.filter((id) => id !== v) : [...config.groups, v]
+      if (plan.mystery) plan.mystery = full ? total() : Math.min(plan.mystery, total())
+      break
+    }
     case 'more':
       plan[v] = Math.min(
-        v === 'photo' ? Math.max(49, S.media.filter((m) => m.kind === 'photo').length) : 30,
+        v === 'photo' ? Math.max(49, S.media.filter((m) => m.kind === 'photo').length)
+          : v === 'mystery' ? meta.groups.reduce((n, g) => n + g.count, 0) : 30,
         (plan[v] || 0) + 1,
       )
       break

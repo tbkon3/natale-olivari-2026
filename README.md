@@ -16,7 +16,11 @@ Se il browser della TV resta fermo all’avvio, prova il percorso `/tv-base`. Qu
 
 Il catalogo comprende 260 quiz e 44 domande numeriche. Per giocare su un solo argomento, scegli **Sfida a tema** nella scaletta e, in **Di cosa parliamo?**, premi **Nessuno** e seleziona il tema. Giocherete 13 quiz, 4 vero o falso e 3 domande finali. Puoi anche combinare più temi.
 
-In **La scaletta → Immagini da indovinare** scegli **Foto + immagini** oppure **Solo foto**. L'album contiene 49 foto di 19 persone, Giuni e Olivia. La scaletta **Natale Olivari** sorteggia una foto per ciascuno dei 21 nomi e 3 delle 36 illustrazioni. Con **Solo ritratti** giochi tutte le 49 foto, senza ripetere una foto e senza altre manche. Per i turni a voce, il primo che si prenota risponde e la regia convalida.
+**Natale con Sheldon** aggiunge 15 quiz facoltativi sulle tradizioni e le stranezze di Sheldon Cooper. Le [fonti degli episodi](licenze/Sheldon.md) contengono i riferimenti per la regia.
+
+In **La scaletta → Immagini da indovinare** scegli **Foto + immagini** oppure **Solo foto**. La scaletta **Natale Olivari** sorteggia una foto per ciascuno dei 21 nomi e 3 immagini dalle categorie abilitate. Con **Solo ritratti** giochi tutte le 49 foto di famiglia. Il primo che si prenota risponde a voce e la regia convalida.
+
+La scaletta **Famosi e animali** include 20 fotografie e ritratti, con una curiosità alla soluzione. Puoi scegliere le categorie e aggiungere anche le 36 illustrazioni. Le immagini sono incluse nel gioco e funzionano offline. Vedi [autori e licenze](licenze/Riconoscimento.md).
 
 La [guida completa](LEGGIMI.txt) spiega anche disegni, difficoltà, penalità e turni musicali.
 

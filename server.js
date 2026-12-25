@@ -4,6 +4,7 @@ const { DatabaseSync } = require('node:sqlite')
 const { randomUUID } = require('node:crypto')
 const Occhio = require('./public/occhio')
 const { icons } = require('./contenuti')
+const { byFile, categories, portraits } = require('./riconoscimento')
 const { applyLevel, settings: levelSettings } = require('./difficolta')
 const {
   retry,
@@ -146,6 +147,10 @@ app.get('/qr', async (req, res) =>
 )
 app.get('/file/:id', (req, res) => {
   if (req.params.id !== g.card?.file || !['live', 'result'].includes(g.phase)) return res.sendStatus(404)
+  if (byFile.has(req.params.id)) {
+    res.set('Cache-Control', 'no-store')
+    return res.sendFile(path.join(__dirname, 'contenuti', 'riconoscimento', req.params.id + '.jpg'))
+  }
   const file = db.prepare('SELECT kind,bytes FROM media WHERE id=?').get(req.params.id)
   if (!file) return res.sendStatus(404)
   res.type(file.kind === 'photo' ? 'image/jpeg' : 'audio/mpeg').send(Buffer.from(file.bytes))
@@ -222,6 +227,10 @@ function view(s, players) {
       }
     }
     if (phase === 'watch') card.pic = c.pic
+    if (phase === 'result' && byFile.has(c.file)) {
+      const { tag, fact } = byFile.get(c.file)
+      Object.assign(card, { tag, fact })
+    }
     if (visible || (isActor && ['prepare', 'live'].includes(phase))) {
       card.a = c.a
       card.ban = c.ban
@@ -396,7 +405,10 @@ io.on('connection', (s) => {
     try {
       login(s, auth.pin)
     } catch {}
-  s.emit('meta', { modes, themes, presets, illustrationCount: icons.length })
+  const groups = Object.entries(categories).map(([id, label]) => ({
+    id, label, count: id === 'icons' ? icons.length : portraits.filter((item) => item.group === id).length,
+  }))
+  s.emit('meta', { modes, themes, presets, illustrationCount: icons.length, groups })
   if (who(s)) broadcast()
   else send(s)
   sendLines(s)

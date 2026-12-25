@@ -67,6 +67,8 @@ function frame(s, modes, lines, cheers, last) {
     if (p === 'result') {
       const o = s.outcome
       main = `<h2>${o.winner ? name(o.winner) + ' ha indovinato!' : 'La risposta'}</h2><h1>${esc(o.a)} ${esc(o.note)}</h1>${image}`
+      if (c.fact) main = `<h2>${o.winner ? name(o.winner) + ' ha indovinato!' : 'La risposta'}</h2>
+        <div class="bio">${image}<div><strong>${esc(c.tag)}</strong><h1>${esc(o.a)}</h1>${esc(c.fact)}</div></div>`
       foot = o.votes
         ? o.votes.map(([id, n]) => name(id) + ' · ' + n).join(' &nbsp; ')
         : o.rows

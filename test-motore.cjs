@@ -146,6 +146,40 @@ for (let t of themes) {
 console.log('Tutti i temi OK')
 const difficulty = require('./difficolta')
 const { mix, setDrawingTime } = require('./motore')
+{
+  const { portraits, categories } = require('./riconoscimento')
+  const groups = Object.keys(categories).filter((k) => k !== 'icons')
+  const make = (n, selected) => build({ plan: { mystery: n }, scale: 1, topics: themes, groups: selected }, [], [])
+  assert.equal(portraits.length, 20)
+  for (const p of portraits) {
+    assert(p.fact && p.tag && p.a && groups.includes(p.group))
+    const bytes = require('node:fs').readFileSync(__dirname + '/contenuti/riconoscimento/' + p.file + '.jpg')
+    assert.equal(bytes.readUInt16BE(0), 0xffd8)
+  }
+  for (const id of groups) {
+    const subset = make(5, [id])
+    assert(subset.every((c) => c.topic === categories[id]))
+    assert.equal(new Set(subset.map((c) => c.file)).size, 5)
+  }
+  const all = make(56, ['icons', ...groups])
+  assert.equal(new Set(all.map((c) => c.file || c.pic)).size, 56)
+  assert.equal(new Set(all.slice(0, 5).map((c) => c.topic)).size, 5)
+  assert.throws(() => make(1, []))
+  assert.throws(() => make(1, ['invalid']))
+  const special = base()
+  special.deck = build({ plan: { ...presets['Natale con Sheldon'] }, scale: 1, topics: themes, sheldon: true }, [], [])
+  for (const level of difficulty.levels) {
+    difficulty.applyLevel(special, level, false)
+    assert.equal(new Set(special.deck.map((c) => c.q.split(' → ')[0])).size, 15)
+    for (const c of special.deck) {
+      assert.equal(c.topic, 'Sheldon Cooper')
+      assert.equal(c.level, level)
+      assert(c.options.includes(c.a))
+      assert.equal(new Set(c.options).size, c.options.length)
+    }
+  }
+  console.log('20 nuove immagini, rotazione delle categorie e 15 domande di Sheldon OK')
+}
 for (const topic of themes) {
   const rows = quiz[topic]
   assert(rows.length >= 20)

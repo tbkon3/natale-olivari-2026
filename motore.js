@@ -1,7 +1,7 @@
 'use strict'
 const { randomUUID } = require('node:crypto')
 const Occhio = require('./public/occhio')
-const { quiz, words, numbers, icons, sayings, films, before, votes } = require('./contenuti')
+const { themes, quiz, words, numbers, icons, sayings, films, before, votes } = require('./contenuti')
 const { applyLevel, settings: levelSettings } = require('./difficolta')
 const modes = {
   quiz: ['⚡', 'Chi la sa, la sa', 18, 'Tocca la risposta giusta. 100 punti e fino a 50 per la velocità.'],
@@ -77,7 +77,7 @@ const modes = {
     'Ascolta il brano sulla TV. Prenotati e indovina il titolo per 200 punti.',
   ],
 }
-const themes = Object.keys(quiz)
+const { categories, portraits } = require('./riconoscimento')
 const performers = ['draw', 'mime', 'taboo'],
   buzzer = [...performers, 'mystery', 'film', 'photo', 'proverb', 'wheel', 'song']
 const presets = {
@@ -103,6 +103,8 @@ const presets = {
   },
   'Prova veloce': { quiz: 1, draw: 1, mystery: 1, number: 1, vote: 1, final: 1 },
   'Sfida a tema': { quiz: 13, tf: 4, final: 3 },
+  'Famosi e animali': { mystery: 20 },
+  'Natale con Sheldon': { quiz: 10, tf: 3, final: 2 },
 }
 const shuffle = (a) => {
   a = [...a]
@@ -169,7 +171,7 @@ function build(config, custom, media) {
           Object.hasOwn(modes, k) &&
           Number.isInteger(plan[k]) &&
           plan[k] > 0 &&
-          plan[k] <= (k === 'photo' ? Math.max(49, media.filter((m) => m.kind === 'photo').length) : 30),
+          plan[k] <= (k === 'photo' ? Math.max(49, media.filter((m) => m.kind === 'photo').length) : k === 'mystery' ? icons.length + portraits.length : 30),
       ),
     'Controlla le quantità nella scaletta',
   )
@@ -199,7 +201,25 @@ function build(config, custom, media) {
     }
     return bags[key].pop()
   }
-  const pool = themes.flatMap((t) => quiz[t].map((line) => ({ topic: t, row: line.split('|') })))
+  const groups = config.groups ?? (plan === presets['Famosi e animali'] ? Object.keys(categories).slice(1) : ['icons'])
+  check(Array.isArray(groups) && (!plan.mystery || groups.length) && groups.every((k) => typeof k === 'string' && Object.hasOwn(categories, k)), 'Seleziona una categoria di immagini')
+  const sheldon = config.sheldon ?? plan === presets['Natale con Sheldon']
+  const pool = Object.keys(quiz).flatMap((t) => quiz[t].map((line) => ({ topic: t, row: line.split('|') })))
+  let recognition = []
+  function nextPicture() {
+    if (!recognition.length) {
+      // Un giro per categoria prima di ripescare, poi esaurisci le categorie più grandi.
+      const queues = [...new Set(groups)].map((key) => shuffle(key === 'icons'
+        ? icons.map(([pic, a]) => ({ q: 'Che cos’è?', pic, a }))
+        : portraits.filter((x) => x.group === key).map(({ file, group, a }) => ({
+            file, a, topic: categories[group], q: group === 'animals' ? 'Che animale è?' : 'Chi è nella foto?',
+          }))))
+      while (queues.some((q) => q.length)) {
+        for (const q of shuffle(queues)) if (q.length) recognition.push(q.pop())
+      }
+    }
+    return recognition.shift()
+  }
   function make(k) {
     let topic = take(
       performers.includes(k) ? 'actorTopics' : ['quiz', 'tf', 'final'].includes(k) ? 'themes' : k + 'Topics',
@@ -207,6 +227,7 @@ function build(config, custom, media) {
     )
     if (['quiz', 'final', 'tf', 'vintage'].includes(k)) {
       if (k === 'vintage') topic = 'Nostalgia'
+      else if (sheldon) topic = 'Sheldon Cooper'
       const index = priority.findIndex((x) => x.topic === topic)
       const card =
         index < 0
@@ -246,10 +267,7 @@ function build(config, custom, media) {
       return { topic: t, q, a: +n }
     }
     if (k === 'vote') return { q: take(k, votes), a: '' }
-    if (k === 'mystery') {
-      const [pic, a] = take(k, icons)
-      return { q: 'Che cos’è?', pic, a }
-    }
+    if (k === 'mystery') return nextPicture()
     if (['photo', 'song'].includes(k)) {
       const { id, a } = take(
         k,
