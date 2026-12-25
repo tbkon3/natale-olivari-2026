@@ -41,6 +41,14 @@
   color: inherit;
   font-size: 1em;
 }
+.quizWhy small {
+  display: block;
+  margin-top: .5em;
+  font-size: .73em;
+  line-height: 1.2;
+  color: #773049;
+  font-weight: 700;
+}
 .tv .quizWhy {
   font-size: 3.55vh;
   max-width: min(80vw, 40em);

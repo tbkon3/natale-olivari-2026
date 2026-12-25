@@ -153,8 +153,8 @@ const { mix, setDrawingTime } = require('./motore')
   assert.equal(portraits.length, 20)
   for (const p of portraits) {
     assert(p.fact && p.tag && p.a && groups.includes(p.group))
-    const bytes = require('node:fs').readFileSync(__dirname + '/contenuti/riconoscimento/' + p.file + '.jpg')
-    assert.equal(bytes.readUInt16BE(0), 0xffd8)
+    const bytes = require('node:fs').readFileSync(__dirname + '/contenuti/riconoscimento/' + p.file + '.' + p.ext)
+    assert.equal(bytes.readUInt16BE(0), p.ext === 'png' ? 0x8950 : 0xffd8)
   }
   for (const id of groups) {
     const subset = make(5, [id])
@@ -167,29 +167,42 @@ const { mix, setDrawingTime } = require('./motore')
   assert.throws(() => make(1, []))
   assert.throws(() => make(1, ['invalid']))
   const special = base()
-  special.deck = build({ plan: { ...presets['Natale con Sheldon'] }, scale: 1, topics: themes, sheldon: true }, [], [])
-  const selected = require('./sheldon')
-  assert.deepEqual(selected.map((x) => x.id), [1, 2, 6])
-  assert.equal(special.deck.length, 3)
-  assert(selected.every((x) => x.why && x.episode && special.deck.some((c) => c.q === x.row.split('|')[0])))
+  const facts = require('./curiosita')
+  const names = portraits.map((p) => p.a)
+  for (const name of ['Sylvester Stallone', 'Alvaro Vitali', 'Tom Cruise', 'Freddie Mercury', 'Rihanna'])
+    assert(names.includes(name))
+  const pack = (plan, specials) => build({plan, scale: 1, topics: ['Natale'], specials}, [], [])
+  const christmas = pack(presets['Curiosità di Natale'])
+  assert.equal(christmas.length, 3)
+  assert(christmas.every((c) => facts.lookup(c).signature.includes('Sheldon Cooper')))
+  special.deck = pack({...presets['Miti alla prova']}, facts.topics)
+  assert.equal(special.deck.length, 13)
+  assert(facts.items.every((x) => x.why && x.signature && !/sheldon/i.test(x.row + x.topic + x.why)))
+  assert.throws(() => pack({quiz: 3}, ['inesistente']))
+  for (const topic of facts.topics) {
+    const single = pack({quiz: 12}, [topic])
+    assert.equal(single.filter((c) => c.topic === topic).length, facts.rows[topic].length)
+  }
   for (const plan of [{quiz: 1}, {tf: 2}, {final: 3}, {quiz: 13, tf: 4, final: 3}]) {
-    const mixed = build({plan, scale: 1, topics: ['Natale'], sheldon: true}, [], [])
-    const specialCards = mixed.filter((c) => c.topic === 'Sheldon Cooper')
-    assert.equal(specialCards.length, Math.min(3, mixed.length))
+    const mixed = pack(plan, facts.topics)
+    const specialCards = mixed.filter(facts.lookup)
+    assert.equal(specialCards.length, Math.min(facts.items.length, mixed.length))
     assert.equal(new Set(specialCards.map((c) => c.q.split(' → ')[0])).size, specialCards.length)
-    assert(mixed.every((c) => c.topic === 'Natale' || c.topic === 'Sheldon Cooper'))
+    assert(mixed.every((c) => c.topic === 'Natale' || facts.lookup(c)))
+    difficulty.applyLevel({ ...base(), deck: mixed }, 15, true)
+    assert(specialCards.every(facts.lookup))
   }
   for (const level of difficulty.levels) {
     difficulty.applyLevel(special, level, false)
-    assert.equal(new Set(special.deck.map((c) => c.q.split(' → ')[0])).size, 3)
+    assert.equal(new Set(special.deck.map((c) => c.q.split(' → ')[0])).size, facts.items.length)
     for (const c of special.deck) {
-      assert.equal(c.topic, 'Sheldon Cooper')
+      assert.equal(facts.lookup(c).row.split('|')[1], c.a)
       assert.equal(c.level, level)
       assert(c.options.includes(c.a))
       assert.equal(new Set(c.options).size, c.options.length)
     }
   }
-  console.log('20 nuove immagini, rotazione delle categorie e domande 1, 2 e 6 di Sheldon OK')
+  console.log('20 immagini, categorie, 13 curiosità con fonti e difficoltà OK')
 }
 for (const topic of themes) {
   const rows = quiz[topic]

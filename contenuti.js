@@ -121,9 +121,10 @@ const quiz = {
   ],
 }
 const themes = Object.keys(quiz)
-quiz['Sheldon Cooper'] = []
+const special = require('./curiosita')
+for (const topic of special.topics) quiz[topic] = []
 const extraAlternatives = {}
-for (const [topic, rows] of Object.entries({ ...require('./quiz-extra'), 'Sheldon Cooper': require('./sheldon').map((item) => item.row) })) {
+for (const [topic, rows] of Object.entries({ ...require('./quiz-extra'), ...special.rows })) {
   extraAlternatives[topic] = []
   for (const row of rows) {
     const fields = row.split('|')

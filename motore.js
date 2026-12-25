@@ -78,6 +78,7 @@ const modes = {
   ],
 }
 const { categories, portraits } = require('./riconoscimento')
+const facts = require('./curiosita')
 const performers = ['draw', 'mime', 'taboo'],
   buzzer = [...performers, 'mystery', 'film', 'photo', 'proverb', 'wheel', 'song']
 const presets = {
@@ -104,7 +105,8 @@ const presets = {
   'Prova veloce': { quiz: 1, draw: 1, mystery: 1, number: 1, vote: 1, final: 1 },
   'Sfida a tema': { quiz: 13, tf: 4, final: 3 },
   'Famosi e animali': { mystery: 20 },
-  'Natale con Sheldon': { quiz: 3 },
+  'Curiosità di Natale': { quiz: facts.rows['Natale e tradizioni'].length },
+  'Miti alla prova': { quiz: facts.items.length },
 }
 const shuffle = (a) => {
   a = [...a]
@@ -203,9 +205,18 @@ function build(config, custom, media) {
   }
   const groups = config.groups ?? (plan === presets['Famosi e animali'] ? Object.keys(categories).slice(1) : ['icons'])
   check(Array.isArray(groups) && (!plan.mystery || groups.length) && groups.every((k) => typeof k === 'string' && Object.hasOwn(categories, k)), 'Seleziona una categoria di immagini')
-  const sheldon = config.sheldon ?? plan === presets['Natale con Sheldon']
+  const requested = config.specials ?? (plan === presets['Miti alla prova'] ? facts.topics
+    : plan === presets['Curiosità di Natale'] || config.sheldon ? ['Natale e tradizioni'] : [])
+  check(Array.isArray(requested) && requested.every((t) => facts.topics.includes(t)), 'Selezione curiosità non valida')
+  const selected = facts.topics.filter((t) => requested.includes(t))
+  const rotation = []
+  for (let i = 0; ; i++) {
+    const active = selected.filter((t) => facts.rows[t].length > i)
+    if (!active.length) break
+    rotation.push(...shuffle(active))
+  }
   const eligible = (plan.quiz || 0) + (plan.tf || 0) + (plan.final || 0)
-  const specialCount = sheldon ? Math.min(eligible, quiz['Sheldon Cooper'].length) : 0
+  const specialCount = Math.min(eligible, rotation.length)
   const slots = new Set(Array.from({ length: specialCount }, (_, i) =>
     Math.floor(((i + 0.5) * eligible) / specialCount)))
   let questionIndex = 0
@@ -228,7 +239,7 @@ function build(config, custom, media) {
   function make(k) {
     const isQuiz = ['quiz', 'tf', 'final'].includes(k)
     const special = isQuiz && slots.has(questionIndex++)
-    let topic = special ? 'Sheldon Cooper'
+    let topic = special ? rotation.shift()
       : take(performers.includes(k) ? 'actorTopics' : isQuiz ? 'themes' : k + 'Topics', topics)
     if (['quiz', 'final', 'tf', 'vintage'].includes(k)) {
       if (k === 'vintage') topic = 'Nostalgia'
@@ -593,7 +604,7 @@ function settle(g, winner) {
   }
   g.offer = null
   g.outcome = out
-  startPhase(g, 'result', c.topic === 'Sheldon Cooper' ? 16 : 10)
+  startPhase(g, 'result', facts.lookup(c) ? 18 : 10)
 }
 function answer(g, id, v) {
   const left = remaining(g)

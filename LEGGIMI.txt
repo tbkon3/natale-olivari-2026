@@ -90,12 +90,13 @@ a parte, se vuoi. Ogni modalità ha le regole sulla TV.
 In scaletta usa + e − per il numero di turni e ↑ per spostare una
 manche. Con 0 la togli. Puoi scegliere uno o più temi. La prima manche
 della scaletta standard copre tutti i 13 temi con una domanda a testa.
-Il catalogo offre 260 quiz sui 13 temi, 3 speciali e 44 domande numeriche.
-"Natale con Sheldon" propone le domande 1, 2 e 6 della selezione.
-Alla soluzione compaiono la spiegazione e l'episodio di riferimento.
-In automatico la spiegazione resta visibile per 16 secondi.
-Puoi usare le stesse domande in altre scalette attivando Speciale Sheldon
-in "Di cosa parliamo?". Si distribuiscono tra quiz, vero o falso e finale
+Il catalogo offre 260 quiz sui 13 temi, 13 speciali e 44 domande numeriche.
+"Curiosità di Natale" propone 3 quiz. "Miti alla prova" li include insieme
+a 4 domande su misteri e religione, 3 sullo zodiaco e 3 sulle bollicine.
+Alla soluzione compaiono la spiegazione e la firma per 18 secondi in automatico.
+Per giocare solo una categoria seleziona "Miti alla prova" e spegni le altre
+in "Di cosa parliamo?" sotto "Curiosità e miti". Puoi anche inserire le
+categorie in altre scalette. Occupano i turni di quiz, vero o falso e finale
 senza ripetersi. I turni rimanenti utilizzano i temi selezionati.
 Per giocare solo con domande scegli "Sfida a tema" nella scaletta.
 In "Di cosa parliamo?" premi Nessuno e poi il tema che preferisci.

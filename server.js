@@ -5,7 +5,7 @@ const { randomUUID } = require('node:crypto')
 const Occhio = require('./public/occhio')
 const { icons } = require('./contenuti')
 const { byFile, categories, portraits } = require('./riconoscimento')
-const sheldon = require('./sheldon')
+const facts = require('./curiosita')
 const { applyLevel, settings: levelSettings } = require('./difficolta')
 const {
   retry,
@@ -150,7 +150,8 @@ app.get('/file/:id', (req, res) => {
   if (req.params.id !== g.card?.file || !['live', 'result'].includes(g.phase)) return res.sendStatus(404)
   if (byFile.has(req.params.id)) {
     res.set('Cache-Control', 'no-store')
-    return res.sendFile(path.join(__dirname, 'contenuti', 'riconoscimento', req.params.id + '.jpg'))
+    const portrait = byFile.get(req.params.id)
+    return res.sendFile(path.join(__dirname, 'contenuti', 'riconoscimento', portrait.file + '.' + portrait.ext))
   }
   const file = db.prepare('SELECT kind,bytes FROM media WHERE id=?').get(req.params.id)
   if (!file) return res.sendStatus(404)
@@ -228,10 +229,9 @@ function view(s, players) {
       }
     }
     if (phase === 'watch') card.pic = c.pic
-    if (phase === 'result' && c.topic === 'Sheldon Cooper') {
-      const question = (c.original?.q || c.q).split(' → ')[0]
-      const item = sheldon.find((entry) => entry.row.split('|')[0] === question)
-      if (item) card.explanation = { text: item.why, episode: item.episode }
+    if (phase === 'result') {
+      const item = facts.lookup(c)
+      if (item) card.explanation = { text: item.why, signature: item.signature }
     }
     if (phase === 'result' && byFile.has(c.file)) {
       const { tag, fact } = byFile.get(c.file)
@@ -414,7 +414,8 @@ io.on('connection', (s) => {
   const groups = Object.entries(categories).map(([id, label]) => ({
     id, label, count: id === 'icons' ? icons.length : portraits.filter((item) => item.group === id).length,
   }))
-  s.emit('meta', { modes, themes, presets, illustrationCount: icons.length, groups })
+  const specials = facts.topics.map((topic) => ({ topic, count: facts.rows[topic].length }))
+  s.emit('meta', { modes, themes, presets, illustrationCount: icons.length, groups, specials })
   if (who(s)) broadcast()
   else send(s)
   sendLines(s)

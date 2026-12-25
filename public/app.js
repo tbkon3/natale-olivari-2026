@@ -727,7 +727,7 @@ function result() {
  ${phone ? reactionBar() : ''}</div>`
 }
 function explanation() {
-  return `<div class="quizWhy"><strong>Lo sapevi? · Episodio ${esc(C.explanation.episode)}</strong><p>${esc(C.explanation.text)}</p></div>`
+  return `<div class="quizWhy"><strong>Lo sapevi?</strong><p>${esc(C.explanation.text)}</p><small>${esc(C.explanation.signature)}</small></div>`
 }
 function prepareDrawing() {
   const artist = player(S.actor)
@@ -811,7 +811,8 @@ function selectPictures(choice) {
 function choosePreset(index) {
   const plan = (config.plan = { ...Object.values(meta.presets)[index] })
   const preset = Object.keys(meta.presets)[index]
-  config.sheldon = preset === 'Natale con Sheldon'
+  config.specials = preset === 'Miti alla prova' ? meta.specials.map((group) => group.topic)
+    : preset === 'Curiosità di Natale' ? ['Natale e tradizioni'] : []
   if (!config.topics.length) config.topics = [...meta.themes]
   config.groups = meta.groups.map((g) => g.id)
   config.pictures = 'both'
@@ -861,6 +862,9 @@ function pictureControls() {
       <small>${plan.mystery > available ? 'Le immagini si ripeteranno dopo il primo giro.' : 'Una per categoria a rotazione. Con i nuovi soggetti compare una curiosità alla soluzione.'}</small>` : ''}
     <small>${(plan.photo || 0) + (plan.mystery || 0)} turni · Ordine casuale a ogni partita.${!count ? ' Carica le foto in Contenuti.' : plan.photo > count ? ' Le foto si ripeteranno dopo il primo giro.' : ''}</small></section>`
 }
+function specialCount() {
+  return meta.specials.reduce((n, group) => n + (config.specials.includes(group.topic) ? group.count : 0), 0)
+}
 function settings() {
   const { plan, topics, scale, auto, quiet } = config
   const durationFor = (k) =>
@@ -871,7 +875,9 @@ function settings() {
     0,
   )
   if (plan.photo && plan.mystery) seconds -= 12
-  if (config.sheldon) seconds += 6 * Math.min(3, (plan.quiz || 0) + (plan.tf || 0) + (plan.final || 0))
+  const eligible = (plan.quiz || 0) + (plan.tf || 0) + (plan.final || 0)
+  const selectedCount = Math.min(specialCount(), eligible)
+  seconds += 8 * selectedCount
   let list = [...Object.keys(plan), ...Object.keys(meta.modes).filter((k) => !plan[k])].filter(
     (k) => (k !== 'photo' && k !== 'mystery') || (!!plan[k] && (k === 'photo' || !plan.photo)),
   )
@@ -893,8 +899,9 @@ function settings() {
  </div></div><div>
  ${difficultyControls(true)}${mixControls(true)}${drawingControls(true)}
  <div class="card"><h2>Di cosa parliamo?</h2><p>Temi per quiz, disegni, stime, mimo, parole vietate, vero o falso e finale.</p>
- ${button('sheldon', (config.sheldon ? '✓ ' : '') + 'Speciale Sheldon · 3 domande', 'small ' + (config.sheldon ? 'selected' : ''))}
- ${config.sheldon ? '<p>Fino a tre domande con spiegazione fra quiz, vero o falso e finale. Gli altri turni usano i temi selezionati.</p>' : ''}
+ <h3>Curiosità e miti</h3>
+ <div class="row wrap">${meta.specials.map(({topic, count}) => button('special', (config.specials.includes(topic) ? '✓ ' : '') + esc(topic) + ' · ' + count, 'small ' + (config.specials.includes(topic) ? 'selected' : ''), topic)).join('')}</div>
+ <p>${specialCount() ? selectedCount + ' domande con spiegazione su ' + eligible + ' turni tra quiz, vero o falso e finale. ' + (eligible < specialCount() ? 'Aumenta i turni per giocarle tutte.' : 'I turni rimanenti usano i temi qui sotto.') : 'Scegli una categoria per inserire domande con spiegazione nella partita.'}</p>
  <p>20 quiz per tema. Per una <strong>Sfida a tema</strong> su un solo argomento, premi Nessuno e poi scegli il tuo preferito.</p>
  <div class="row wrap">${meta.themes.map((t) => button('theme', (topics.includes(t) ? '✓ ' : '') + esc(t), 'small ' + (topics.includes(t) ? 'selected' : ''), t)).join('')}</div>
  <div class="row">${button('all', 'Tutti', 'little')}${button('none', 'Nessuno', 'little')}</div></div>
@@ -1325,9 +1332,12 @@ stage.addEventListener('click', (e) => {
     case 'pictures':
       selectPictures(v)
       break
-    case 'sheldon':
-      config.sheldon = !config.sheldon
+    case 'special': {
+      const full = Object.keys(plan).length === 1 && plan.quiz === specialCount() && plan.quiz > 0
+      config.specials = config.specials.includes(v) ? config.specials.filter((t) => t !== v) : [...config.specials, v]
+      if (full && specialCount()) plan.quiz = specialCount()
       break
+    }
     case 'group': {
       if (config.groups.includes(v) && config.groups.length === 1) return notify('Tieni almeno una categoria o scegli Solo foto.')
       const total = () => meta.groups.reduce((n, g) => n + (config.groups.includes(g.id) ? g.count : 0), 0)
