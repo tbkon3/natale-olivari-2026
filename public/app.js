@@ -843,6 +843,45 @@ function choosePreset(index) {
   }
   if (plan.photo || plan.mystery) selectPictures(config.pictures)
 }
+const gameDescriptions = {
+  quiz: 'Scegli la risposta sul telefono. Se indovini, la velocità ti dà punti extra.',
+  photo: 'Riconosci il familiare nella foto? Prenotati e di’ il nome a voce.',
+  mystery: 'L’immagine si mette a fuoco poco alla volta. Prima indovini, più punti fai.',
+  draw: 'Un giocatore disegna sul telefono. Gli altri guardano la TV e provano a indovinare.',
+  number: 'Scrivi la tua stima. Vincono le tre risposte più vicine al numero esatto.',
+  vote: 'Vota in segreto un giocatore. Fai punti se scegli uno dei più votati.',
+  final: 'Scommetti prima di rispondere. Se sbagli o scade il tempo, perdi i punti puntati.',
+  tf: 'Leggi la risposta proposta e decidi se è vera o falsa.',
+  mime: 'Un giocatore mima la parola senza parlare. Gli altri si prenotano per indovinarla.',
+  taboo: 'Fai indovinare una parola senza dire né la soluzione né le due parole vietate.',
+  film: 'Decifra gli emoji, prenotati e di’ il titolo del film.',
+  memory: 'Osserva le nove immagini sulla TV. Poi ricorda quale occupava la casella indicata.',
+  before: 'Confronta gli eventi e scegli quello accaduto prima.',
+  proverb: 'Prenotati e completa a voce il proverbio che vedi sulla TV.',
+  vintage: 'Rispondi sul telefono a quiz su oggetti e abitudini di una volta.',
+  wheel: 'Le lettere appaiono una alla volta. Prenotati quando sai leggere la frase intera.',
+  song: 'Ascolta il brano e indovina il titolo. Prenotati per rispondere a voce.',
+}
+
+function planRow(k, title, info, { up = false, combined = false, summary = false } = {}) {
+  const { plan } = config
+  const count = summary ? (plan.photo || 0) + (plan.mystery || 0) : plan[k] || 0
+  const description = combined
+    ? 'Foto di famiglia e immagini si alternano. Prenotati e rispondi a voce.'
+    : gameDescriptions[k] || mode(k)[3]
+  return `<div class="row planRow${count ? '' : ' off'}">
+    ${icon(mode(k)[0])}
+    <strong class="planTitle">${esc(title)}</strong>
+    <small class="planInfo">${esc(info)}</small>
+    <span class="planDescription">${esc(description)}</span>
+    <div class="planActions" role="group" aria-label="${esc(title)}">
+      ${up ? button('up', '↑', 'little', k) : ''}
+      ${summary ? '' : button('less', '−', 'little', k)}
+      <b>${count}</b>
+      ${summary ? '' : button('more', '+', 'little', k)}
+    </div>
+  </div>`
+}
 function pictureControls() {
   const { plan, pictures } = config
   const count = S.media.filter((x) => x.kind === 'photo').length
@@ -850,12 +889,7 @@ function pictureControls() {
   const available = meta.groups.filter((g) => config.groups.includes(g.id)).reduce((n, g) => n + g.count, 0)
   const choice = (v, label) =>
     `<button type="button" class="small ${pictures === v ? 'selected' : ''}" data-op="pictures" data-v="${v}" aria-pressed="${pictures === v}">${pictures === v ? '✓ ' : ''}${label}</button>`
-  const quantity = (
-    k,
-    label,
-    n,
-  ) => `<div class="row">${icon(mode(k)[0])}<div class="grow">${label}<small>${n} disponibili</small></div>
-    ${button('less', '−', 'little', k)}<b>${plan[k] || 0}</b>${button('more', '+', 'little', k)}</div>`
+  const quantity = (k, label, n) => planRow(k, label, n + ' disponibili')
   return `<section class="picturePicker"><h3>Immagini da indovinare</h3>
     <div class="pictureChoices">${choice('both', 'Foto + immagini')}${choice('photos', 'Solo foto')}</div>
     <div class="modeList">${quantity('photo', 'Foto di famiglia', count)}${both ? quantity('mystery', 'Occhio di falco', available) : ''}</div>
@@ -894,14 +928,13 @@ function settings() {
    .map((x, i) => button('preset', x, 'small', i))
    .join('')}</div>
  ${pictureControls()}
- <div class="modeList">${list
-   .map((k, i) =>
-     k === 'photo' || k === 'mystery'
-       ? `<div class="row">${icon(mode(k)[0])}<div class="grow">${plan.photo && plan.mystery ? 'Foto e immagini' : mode(k)[1]}<small>${durationFor(k)} s · Quantità qui sopra</small></div>${i ? button('up', '↑', 'little', k) : ''}<b>${(plan.photo || 0) + (plan.mystery || 0)}</b></div>`
-       : `<div class="row ${plan[k] ? '' : 'off'}">${icon(mode(k)[0])}<div class="grow">${mode(k)[1]}<small>${durationFor(k)} s ${k === 'song' && !S.media.some((x) => x.kind === k) ? '· serve un file' : ''}</small></div>
- ${plan[k] && i ? button('up', '↑', 'little', k) : ''}${button('less', '−', 'little', k)}<b>${plan[k] || 0}</b>${button('more', '+', 'little', k)}</div>`,
-   )
-   .join('')}</div>
+ <div class="modeList">${list.map((k, i) => {
+   const summary = k === 'photo' || k === 'mystery'
+   const combined = summary && plan.photo && plan.mystery
+   const needsFile = k === 'song' && !S.media.some((x) => x.kind === k)
+   const info = durationFor(k) + ' s' + (summary ? ' · Quantità qui sopra' : needsFile ? ' · Carica un MP3 in Contenuti' : '')
+   return planRow(k, combined ? 'Foto e immagini' : mode(k)[1], info, { up: i > 0 && plan[k], combined, summary })
+ }).join('')}</div>
  </div></div><div>
  ${difficultyControls(true)}${mixControls(true)}${drawingControls(true)}
  <div class="card"><h2>Di cosa parliamo?</h2><p>Temi per quiz, disegni, stime, mimo, parole vietate, vero o falso e finale.</p>

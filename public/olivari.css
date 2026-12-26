@@ -601,3 +601,48 @@
 .picturePicker small {
   line-height: 1.25;
 }
+
+/* Scaletta della regia */
+.modeList .planRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "icon title actions"
+    "icon description actions"
+    "icon info actions";
+  gap: 4px 10px;
+}
+.planRow .icon { grid-area: icon; align-self: start; }
+.planTitle { grid-area: title; font-size: 17px; line-height: 1.2; }
+.planDescription {
+  grid-area: description;
+  color: #514561;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.planInfo { grid-area: info; font-weight: 800; font-size: 13px; }
+.planActions {
+  grid-area: actions;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.modeList .planRow.off .planTitle { color: #615577; }
+.admin .modeList .planActions .little {
+  width: 38px;
+  min-height: 38px;
+  font-size: 18px;
+  padding: 4px;
+}
+@media (max-width: 470px), (min-width: 781px) and (max-width: 963px) {
+  .modeList .planRow {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "icon title title"
+      "description description description"
+      "info info actions";
+    gap: 7px;
+  }
+  .planRow .icon { align-self: center; }
+  .admin .modeList .planActions .little { width: 42px; min-height: 42px; }
+}
