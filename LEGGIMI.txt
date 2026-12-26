@@ -35,10 +35,10 @@ Prima del via apri "La scaletta" e cerca "Immagini da indovinare".
   Una volta esaurita la selezione, se hai richiesto più turni, ricomincia.
 • Con + e − puoi regolare le quantità. L'ordine cambia a ogni partita,
   anche quando gli altri giochi sono divisi in manche.
-• Per giocare tutte le 55 foto scegli la scaletta "Solo ritratti".
+• Per giocare tutte le 60 foto scegli la scaletta "Solo ritratti".
   Per aggiungere gli oggetti senza altri giochi, poi premi "Foto + immagini".
 
-Le 55 foto corrispondono a 25 nomi. A parità di precedenza il gioco
+Le 60 foto corrispondono a 30 nomi. A parità di precedenza il gioco
 fa passare tutti i nomi prima di mostrare una seconda foto della stessa persona.
 Quando riconosci qualcuno, prenotati sul telefono e di' il nome ad alta
 voce. Il conduttore convalida la risposta in regia.
@@ -46,7 +46,7 @@ voce. Il conduttore convalida la risposta in regia.
 Al primo avvio il gioco copia le foto e le soluzioni da contenuti/ritratti.sqlite
 in dati/muu.sqlite. Le partite restano nella cartella dati del PC.
 Se hai già giocato, al primo avvio di questa versione si aggiungono
-automaticamente i sei nuovi ritratti. Saranno disponibili dalla prossima partita.
+automaticamente i cinque nuovi ritratti. Saranno disponibili dalla prossima partita.
 Mantieni privati il repository e gli archivi che ne scarichi.
 
 PRIMA CHE ARRIVINO GLI OSPITI

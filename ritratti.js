@@ -9,6 +9,11 @@ const nuovi = [
   '6f8ce41d-a4b3-4ba5-9796-e0dae639e48f',
   '9b701683-4f38-428e-af86-3589bead6238',
   '79ddd215-2adb-4054-b7da-0c00881011f1',
+  '5fa23595-67b4-4fae-bf1f-0b210de3a5fa',
+  'a5ec89c3-42d0-414e-bb8b-c936ab69e4cd',
+  'c5490134-6f4d-497d-94ac-8d63676d3bd7',
+  '4d296463-101d-4c10-8b25-e53859a59248',
+  'ea8b7ba4-9ff6-492d-9397-f6aa51d48851',
 ]
 function importaNuovi(db) {
   db.exec('CREATE TABLE IF NOT EXISTS ritratti_importati (id TEXT PRIMARY KEY)')
