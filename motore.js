@@ -84,7 +84,7 @@ const performers = ['draw', 'mime', 'taboo'],
   buzzer = [...performers, 'mystery', 'film', 'photo', 'proverb', 'wheel', 'song']
 const presets = {
   'Natale Olivari': { quiz: 22, photo: 21, mystery: 5, draw: 4, number: 3, vote: 3, final: 2 },
-  'Solo ritratti': { photo: 49 },
+  'Solo ritratti': { photo: 55 },
   'Cena in famiglia': { quiz: 13, draw: 6, mystery: 7, number: 6, vote: 7, final: 3 },
   'Gran varietà': {
     quiz: 5,
@@ -174,7 +174,7 @@ function build(config, custom, media, ranks = new Map()) {
           Object.hasOwn(modes, k) &&
           Number.isInteger(plan[k]) &&
           plan[k] > 0 &&
-          plan[k] <= (k === 'photo' ? Math.max(49, media.filter((m) => m.kind === 'photo').length) : k === 'mystery' ? icons.length + portraits.length : 30),
+          plan[k] <= (k === 'photo' ? Math.max(presets['Solo ritratti'].photo, media.filter((m) => m.kind === 'photo').length) : k === 'mystery' ? icons.length + portraits.length : 30),
       ),
     'Controlla le quantità nella scaletta',
   )

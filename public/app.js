@@ -1417,7 +1417,7 @@ stage.addEventListener('click', (e) => {
     }
     case 'more':
       plan[v] = Math.min(
-        v === 'photo' ? Math.max(49, S.media.filter((m) => m.kind === 'photo').length)
+        v === 'photo' ? Math.max(meta.presets['Solo ritratti'].photo, S.media.filter((m) => m.kind === 'photo').length)
           : v === 'mystery' ? meta.groups.reduce((n, g) => n + g.count, 0) : 30,
         (plan[v] || 0) + 1,
       )
