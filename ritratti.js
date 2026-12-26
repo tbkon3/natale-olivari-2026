@@ -15,15 +15,25 @@ const nuovi = [
   '4d296463-101d-4c10-8b25-e53859a59248',
   'ea8b7ba4-9ff6-492d-9397-f6aa51d48851',
 ]
+// Sostituisci solo i due ritagli distribuiti in precedenza, senza
+// ripristinare foto cancellate o sovrascrivere modifiche della regia.
+const ritagli = new Map([
+  ['c462d83d-4ebc-4318-8ba6-1e31d425ec56', '5995f0fba210481503f0db539459a88965a26afdcc666f8c05051218d918bfdc'],
+  ['4e16b1c4-f6ba-4035-93ea-d0e2ae7de5db', '1cb223855c8ecea0d6c649f5f3898f955dc19dbfa6d9f8769bc12d20de0971c4'],
+])
+
 function importaNuovi(db) {
   db.exec('CREATE TABLE IF NOT EXISTS ritratti_importati (id TEXT PRIMARY KEY)')
   const fatto = db.prepare('SELECT 1 FROM ritratti_importati WHERE id=?')
-  const mancanti = nuovi.filter(id => !fatto.get(id))
+  const mancanti = [...nuovi, ...ritagli.keys()].filter(id => !fatto.get(id))
   if (!mancanti.length) return
   const { DatabaseSync } = require('node:sqlite')
+  const { createHash } = require('node:crypto')
   const archivio = new DatabaseSync(require('node:path').join(__dirname, 'contenuti/ritratti.sqlite'), { readOnly: true })
   try {
     const leggi = archivio.prepare("SELECT a,bytes FROM media WHERE kind='photo' AND id=?")
+    const leggiLocale = db.prepare("SELECT bytes FROM media WHERE kind='photo' AND id=?")
+    const correggi = db.prepare("UPDATE media SET bytes=? WHERE kind='photo' AND id=?")
     const presente = db.prepare("SELECT 1 FROM media WHERE id=? OR (kind='photo' AND bytes=?)")
     const aggiungi = db.prepare("INSERT INTO media(id,kind,a,bytes) VALUES(?,'photo',?,?)")
     const registra = db.prepare('INSERT OR IGNORE INTO ritratti_importati VALUES(?)')
@@ -32,7 +42,12 @@ function importaNuovi(db) {
       if (fatto.get(id)) continue
       const foto = leggi.get(id)
       if (!foto) continue
-      if (!presente.get(id, foto.bytes)) aggiungi.run(id, foto.a, foto.bytes)
+      if (ritagli.has(id)) {
+        const locale = leggiLocale.get(id)
+        if (locale?.bytes && createHash('sha256').update(locale.bytes).digest('hex') === ritagli.get(id)) {
+          correggi.run(foto.bytes, id)
+        }
+      } else if (!presente.get(id, foto.bytes)) aggiungi.run(id, foto.a, foto.bytes)
       registra.run(id)
     }
     db.exec('COMMIT')
