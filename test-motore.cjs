@@ -306,7 +306,8 @@ console.log('Difficoltà, progressione, tempo di disegno e ordine dei giochi OK'
   })
   const media = seed.prepare("SELECT id, kind, a FROM media WHERE kind='photo'").all()
   seed.close()
-  assert.equal(media.length, 60)
+  assert.equal(media.length, 61)
+  assert.equal(media.filter(c => c.a === 'Alboni').length, 4)
   assert.equal(new Set(media.map(c => c.a)).size, 30)
   // Simula un archivio già in uso con un contenuto personale.
   const aggiorna = require('./ritratti')
@@ -315,11 +316,11 @@ console.log('Difficoltà, progressione, tempo di disegno e ordine dei giochi OK'
   locale.exec("INSERT INTO media VALUES ('locale','photo','Personale',X'00')")
   aggiorna(locale)
   const names = () => locale.prepare('SELECT a FROM media ORDER BY a').all().map(row => row.a)
-  assert.deepEqual(names(), ['Ana', 'Bedo', 'Ciccio', 'Claudia Capuzzo', 'Cosmina', 'Gigi',
+  assert.deepEqual(names(), ['Alboni', 'Ana', 'Bedo', 'Ciccio', 'Claudia Capuzzo', 'Cosmina', 'Gigi',
     'Luca Capuzzo', 'Luisa', 'Mara Burato', 'Personale', 'Piccolo', 'Riky'])
   locale.exec("DELETE FROM media WHERE a='Luca Capuzzo'")
   aggiorna(locale)
-  assert.equal(names().length, 11)
+  assert.equal(names().length, 12)
   assert(!names().includes('Luca Capuzzo'))
   locale.close()
   const make = (plan) => build({ plan, topics: themes, scale: 1 }, [], media)

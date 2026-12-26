@@ -3,6 +3,7 @@
 // Importa solo le aggiunte di questa edizione. Il registro impedisce di
 // ripristinare al riavvio foto eliminate in seguito dalla regia.
 const nuovi = [
+  '916f2c6f-20b1-4ade-8f0f-f9f53f7e9a89',
   'b921aaba-babe-40cc-98d4-59ac24c897e6',
   '4d394726-f397-4ae1-a626-1aa0d6837a4a',
   '9523de3d-7286-4d7b-b76d-523761bc7593',

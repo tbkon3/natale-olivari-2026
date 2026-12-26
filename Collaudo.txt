@@ -8,7 +8,7 @@ automatica. TV da 1366 × 768, telefoni simulati da 390 × 844 e
 Controlli sul gioco
 
 Memoria delle partite (node test-memoria.cjs)
-Verificati rotazione dei 60 ritratti, priorità degli inediti,
+Verificati rotazione dei 61 ritratti, priorità degli inediti,
 finestra delle ultime partite, varianti di difficoltà, contenuti
 personali, recupero storico, preferenze e azzeramento.
 Regia Chrome su PC e telefono simulato. Controllati anche annullamento
@@ -21,10 +21,10 @@ e conferma dei recuperi, rivincita, azzeramento e albo d’oro.
   ripetizione del brano, attenuazione con gli effetti, arresto per la pausa
   e la prenotazione, precedenza al quiz musicale e ripresa del sottofondo.
   Nessuna riproduzione automatica sui telefoni dei giocatori o in regia.
-• Edizione di famiglia con 60 foto e 36 illustrazioni locali.
+• Edizione di famiglia con 61 foto e 36 illustrazioni locali.
   Il motore ha simulato 100 partite di Natale con controllo dei
   doppioni, dei primi 21 nomi distinti e della distribuzione degli oggetti.
-  In Chrome, prova della selezione in regia e di una partita con 60
+  In Chrome, prova della selezione in regia e di una partita con 61
   turni di riconoscimento su TV, TV leggera e telefono simulati.
 • 260 quiz di base, 16 quiz speciali, 44 domande numeriche.
 • In Chrome, 20 turni Famosi e animali con controllo di foto e schede
