@@ -36,7 +36,8 @@ const net = Object.entries(require('node:os').networkInterfaces())
   .sort(
     (a, b) => Number(/virtual|vpn|vethernet|wsl/i.test(a.n)) - Number(/virtual|vpn|vethernet|wsl/i.test(b.n)),
   )
-const urls = [...new Set([...net.map((x) => x.ip), '127.0.0.1'].map((ip) => 'http://' + ip + ':' + port))]
+const localUrl = 'http://127.0.0.1:' + port
+const urls = [...new Set([...net.map((x) => 'http://' + x.ip + ':' + port), localUrl])]
 let url = urls[0]
 const dir = process.env.MUU_DATA || path.join(__dirname, 'dati')
 fs.mkdirSync(dir, { recursive: true })
@@ -333,7 +334,10 @@ const clean = (v, n) =>
 function manage(s, op, d) {
   if (op === 'url') {
     check(urls.includes(d))
-    url = d
+    if (url !== d) {
+      url = d
+      showGuide()
+    }
     return
   }
   if (op === 'new') {
@@ -546,29 +550,56 @@ setInterval(() => {
 setInterval(() => {
   if (g.card?.k === 'draw' && g.phase === 'live' && g.lines.length) save()
 }, 2500)
+const localAdmin = localUrl + '/admin'
+
+function showGuide() {
+  const localOnly = url === localUrl
+  const remoteAdmin = localOnly
+    ? '   Nessun indirizzo di rete selezionato per TV e telefoni.'
+    : `   Sul telefono: ${url}/admin
+   In alternativa, usa il QR sul PC in regia sotto "TV e rete di casa".`
+  const tv = localOnly
+    ? '   Con il cavo HDMI scegli "Apri la TV" in regia. Mostra solo quella scheda.'
+    : `   Browser TV: ${url}/tv    Premi "Attiva audio".
+   TV bloccata? Apri ${url}/tv-base (senza audio).
+   Con il cavo HDMI, dal PC scegli "Apri la TV" e mostra solo quella scheda.`
+  const phones = localOnly
+    ? (net.length
+        ? '   In regia, sotto "TV e rete di casa", scegli un indirizzo della rete.'
+        : '   Collega il PC alla rete di casa, poi riavvia il gioco per i telefoni.')
+    : `   Inquadra il QR sulla TV o apri ${url}/
+   Scegli nome e avatar, poi premi "Eccomi!". Per giocare non serve il PIN.`
+
+  console.log(`
+  1. CONDUTTORE - PC o telefono personale                 PIN regia: ${pin}
+   Sul PC:       ${localAdmin}
+${remoteAdmin}
+
+  2. TV - Mostra il gioco. Tieni nascosti il PIN e le soluzioni.
+${tv}
+
+  3. GIOCATORI - Un telefono per persona o squadra
+${phones}
+   Quiz: tocca la risposta. A voce: premi "LO SO!" e aspetta il tuo nome.
+   Se tocca a te disegnare, premi "Sono pronto, disegno!" sul telefono.
+
+  4. VIA! - Sul dispositivo che usi per la regia
+   Scegli la scaletta, controlla i nomi in sala e premi "Inizia lo show".
+   Per le risposte a voce premi "Giusto!" o "Sbagliato".
+   In manuale usa "Via!" e "Avanti". A fine serata premi Ctrl+C qui sul PC.`)
+}
+
 http.on('error', (e) => {
-  console.error(
-    e.code === 'EADDRINUSE' ? 'Porta già occupata. Controlla se Olivari Show è già aperto.' : e.message,
-  )
+  console.error(e.code === 'EADDRINUSE'
+    ? `Porta ${port} occupata. Se il gioco e' gia aperto, usa la prima finestra.
+Regia sul PC: ${localAdmin}`
+    : e.message)
   process.exit(1)
 })
 http.listen(port, '0.0.0.0', () => {
-  console.log(
-    '\n   OLIVARI SHOW!     Il quizzone di famiglia\n\n   PIN REGIA     ' +
-      pin +
-      '\n   Regia         ' +
-      url +
-      '/admin\n   TV            ' +
-      url +
-      '/tv\n   TV leggera    ' +
-      url +
-      '/tv-base\n   Telefoni      ' +
-      url +
-      '\n\n   Lascia aperta questa finestra. Per fermare premi Ctrl+C.\n',
-  )
-  if (process.argv.includes('--open'))
-    require('node:child_process').execFile('rundll32.exe', [
-      'url.dll,FileProtocolHandler',
-      'http://127.0.0.1:' + port + '/admin',
-    ])
+  const open = process.argv.includes('--open')
+  if (!open) console.log('  OLIVARI SHOW!    Guida rapida - Lascia aperta questa finestra.')
+  showGuide()
+  if (open)
+    require('node:child_process').execFile('rundll32.exe', ['url.dll,FileProtocolHandler', localAdmin])
 })
